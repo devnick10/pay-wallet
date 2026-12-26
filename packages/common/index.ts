@@ -29,8 +29,12 @@ const onRampTransactionSchema = z.object({
 });
 
 const p2pTransferSchema = z.object({
-  phone: z.number({ message: "Phone number is required" }),
-  amount: z.number({ message: "Amount is required" }),
+  phone: z.string().regex(/^\d{10}$/, "Enter a 10-digit phone number"),
+  amount: z
+    .number({ message: "Amount is required" })
+    .int("Enter whole rupees")
+    .positive("Amount must be more than 0")
+    .max(100000, "Amount is too large"),
 });
 
 export type CredentialsType = z.infer<typeof signInSchema>;

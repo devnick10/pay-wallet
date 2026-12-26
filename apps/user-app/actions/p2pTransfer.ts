@@ -3,11 +3,17 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/lib/authOptions";
 import prisma from "@repo/db/client";
+import { p2pTransferSchema } from "@repo/common/common";
 
-export async function p2pTransfer(to: number, amount: number) {
+export async function p2pTransfer(phone: string, amount: number) {
+  const { success, data, error } = p2pTransferSchema.safeParse({ phone, amount });
+  if (!success) {
+    return { success: false, message: error.issues[0]?.message };
+  }
+
   const session = await getServerSession(authOptions);
   const sender = session?.user;
-  const amountInINR = amount * 100;
+  const amountInINR = data.amount * 100;
   if (!sender?.id) {
     return {
       success: false,
@@ -15,10 +21,9 @@ export async function p2pTransfer(to: number, amount: number) {
     };
   }
 
-  const stringifyTo = String(to);
   const [toUser, toMerchant] = await Promise.all([
-    prisma.user.findFirst({ where: { number: stringifyTo } }),
-    prisma.merchant.findFirst({ where: { number: stringifyTo } }),
+    prisma.user.findFirst({ where: { number: data.phone } }),
+    prisma.merchant.findFirst({ where: { number: data.phone } }),
   ]);
 
   if (!toUser && !toMerchant) {
@@ -26,6 +31,10 @@ export async function p2pTransfer(to: number, amount: number) {
       success: false,
       message: "Invalid user or merchant phone number",
     };
+  }
+
+  if (toUser?.id === Number(sender.id)) {
+    return { success: false, message: "You cannot send money to yourself" };
   }
 
   try {
@@ -121,7 +130,10 @@ export async function p2pTransfer(to: number, amount: number) {
     console.error("Transfer failed:", error);
     return {
       success: false,
-      message: error instanceof Error ? error.message : "Error during transfer",
+      message:
+        error instanceof Error && error.message === "Insufficient funds"
+          ? error.message
+          : "Error during transfer",
     };
   }
 }
