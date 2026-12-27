@@ -1,0 +1,11 @@
+{
+  "framework": null,
+  "buildCommand": "yarn workspace @repo/db run db:generate && yarn build && mkdir -p public",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api"
+    }
+  ]
+}

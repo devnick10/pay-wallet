@@ -115,4 +115,8 @@ app.post('/payout/hdfcWebhook', async (req, res) => {
   }
 });
 
-app.listen(3003, () => console.log('Server is running at port 3003'));
+if (!process.env.VERCEL) {
+  app.listen(3003, () => console.log('Server is running at port 3003'));
+}
+
+export default app;

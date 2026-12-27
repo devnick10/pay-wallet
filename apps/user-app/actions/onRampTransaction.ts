@@ -1,6 +1,7 @@
 'use server';
 
 import { getServerSession } from 'next-auth';
+import { after } from 'next/server';
 import { authOptions } from '@/app/lib/authOptions';
 import prisma from '@repo/db/client';
 import { randomUUID } from 'crypto';
@@ -20,7 +21,7 @@ export async function createOnRampTransaction(
   }
 
   const paise = Math.round(amount * 100);
-  if (!Number.isSafeInteger(paise) || paise <= 0) {
+  if (!Number.isSafeInteger(paise) || paise <= 0 || paise > 10_000_000) {
     return {
       success: false,
       message: 'Enter a valid amount',
@@ -47,7 +48,7 @@ export async function createOnRampTransaction(
       }),
     ]);
 
-    void simulateBank(token, userId, paise).catch(console.error);
+    after(() => simulateBank(token, userId, paise).catch(console.error));
 
     // read again, because the webhook may have changed these rows
     const [txn, balance] = await Promise.all([

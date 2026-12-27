@@ -25,7 +25,7 @@ import { toast } from '@/hooks/use-toast';
 import { getStoreInfo } from '@/actions/getStoreInfo';
 
 export const StoreInfoCard = () => {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [storeData, setStoreData] = useState<StoreData>({
     name: '',
     description: '',
@@ -54,12 +54,12 @@ export const StoreInfoCard = () => {
   };
 
   useEffect(() => {
-    setIsLoading(true);
     getStoreInfo()
       .then(({ success, data }) => {
         console.log(data);
         if (success && data) {
           setStoreInfo(data);
+          setIsLoading(false);
         }
       })
       .catch((error) => {

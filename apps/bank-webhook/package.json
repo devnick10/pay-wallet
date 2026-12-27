@@ -4,7 +4,7 @@
   "main": "index.js",
   "license": "MIT",
   "scripts": {
-    "build": "npx esbuild ./src/index.ts --bundle --platform=node --packages=external --outfile=dist/index.js",
+    "build": "esbuild ./src/index.ts --bundle --platform=node --outfile=dist/index.js --external:express --external:dotenv --external:@prisma/client",
     "start": "node dist/index.js",
     "dev": "npm run build && npm run start"
   },
@@ -15,7 +15,8 @@
     "@repo/common": "*",
     "@repo/db": "*",
     "dotenv": "^18.0.10",
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "@prisma/client": "6.4.1"
   },
   "devDependencies": {
     "@types/express": "^5.0.3",
