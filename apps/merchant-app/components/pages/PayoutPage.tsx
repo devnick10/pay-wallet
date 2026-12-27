@@ -26,7 +26,7 @@ import {
 } from "@repo/store/merchantHooks";
 import {
   setamount,
-  setlockedamout,
+  setlockedamount,
   setPayouts,
 } from "@repo/store/merchantReducers";
 
@@ -44,7 +44,7 @@ export default function PayoutsPage() {
         const [payouts, balance] = data;
         dispatch(setPayouts(payouts));
         dispatch(setamount(balance.amount));
-        dispatch(setlockedamout(balance.locked));
+        dispatch(setlockedamount(balance.locked));
       })
       .catch((err) => {
         console.error(err);

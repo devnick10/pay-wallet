@@ -17,7 +17,7 @@ import Link from "next/link";
 import { useEffect, useMemo } from "react";
 import {
   setamount,
-  setlockedamout,
+  setlockedamount,
   setP2pTransactions,
 } from "@repo/store/userReducers";
 import {
@@ -38,7 +38,7 @@ export default function DashboardPage() {
       .then(([balance, p2p]) => {
         dispatch(setP2pTransactions(p2p));
         dispatch(setamount(balance.amount));
-        dispatch(setlockedamout(balance.locked));
+        dispatch(setlockedamount(balance.locked));
       })
       .catch((err) => {
         console.error(err);

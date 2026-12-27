@@ -11,7 +11,11 @@ import {
 } from "@/components/ui/card";
 import { onRampTransactionSchema } from "@repo/common/common";
 import { useAppDispatch } from "@repo/store/userHooks";
-import { addOnRampTxns } from "@repo/store/userReducers";
+import {
+  addOnRampTxns,
+  setamount,
+  setlockedamount,
+} from "@repo/store/userReducers";
 import { ChangeEvent, useState } from "react";
 import toast from "react-hot-toast";
 import { Input } from "./ui/input";
@@ -66,8 +70,10 @@ export const AddMoney = () => {
       );
       if (success && onRampTxns && balance) {
         dispatch(addOnRampTxns(onRampTxns));
+        dispatch(setamount(balance.amount));
+        dispatch(setlockedamount(balance.locked));
       }
-      window.location.href = redirectUrl || "";
+      // window.location.href = redirectUrl || "";
       toast.success("Plz wait till trasaction success,it's take few minutes");
     } catch (error) {
       console.error("Error adding money:", error);

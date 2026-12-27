@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { toast } from "@/hooks/use-toast";
-import { addPayout, setlockedamout } from "@repo/store/merchantReducers";
+import { addPayout, setlockedamount } from "@repo/store/merchantReducers";
 import { useAppDispatch } from "@repo/store/merchantHooks";
 import { ChangeEvent, useState } from "react";
 import { Input } from "./ui/input";
@@ -48,7 +48,7 @@ export const PayoutCard = () => {
         provider,
       );
       if (success && payout && balance) {
-        dispatch(setlockedamout(balance.locked));
+        dispatch(setlockedamount(balance.locked));
         dispatch(addPayout(payout));
         toast({
           description: "Payout add on processing.",

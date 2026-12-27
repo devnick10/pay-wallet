@@ -2,7 +2,7 @@ export {
   setamount,
   incrementamount,
   decrementamount,
-  setlockedamout,
+  setlockedamount,
   incrementlockedamount,
   decrementlockedamount,
 } from "./features/balanceSlice";

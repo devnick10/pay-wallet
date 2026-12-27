@@ -12,7 +12,7 @@ const amountSlice = createSlice({
     setamount: (state, action: PayloadAction<number>) => {
       state.amount = action.payload;
     },
-    setlockedamout: (state, action: PayloadAction<number>) => {
+    setlockedamount: (state, action: PayloadAction<number>) => {
       state.locked = action.payload;
     },
     incrementamount: (state, action: PayloadAction<number>) => {
@@ -34,7 +34,7 @@ export const {
   setamount,
   incrementamount,
   decrementamount,
-  setlockedamout,
+  setlockedamount,
   incrementlockedamount,
   decrementlockedamount,
 } = amountSlice.actions;

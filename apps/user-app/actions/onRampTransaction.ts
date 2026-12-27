@@ -4,54 +4,67 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/lib/authOptions";
 import prisma from "@repo/db/client";
 import { randomUUID } from "crypto";
+import { simulateBank } from "@/lib/dummybank";
 
 export async function createOnRampTransaction(
   amount: number,
   provider: string,
 ) {
-  const token = randomUUID();
   const session = await getServerSession(authOptions);
-  const userId = session?.user.id;
+  const userId = Number(session?.user.id);
   if (!userId) {
     return {
+      success: false,
       message: "User not logged in",
     };
   }
+
+  const paise = Math.round(amount * 100);
+  if (!Number.isSafeInteger(paise) || paise <= 0) {
+    return {
+      success: false,
+      message: "Enter a valid amount",
+    };
+  }
+
+  const token = randomUUID();
+
   try {
-    const [onRampTxns, balance] = await prisma.$transaction([
+    await prisma.$transaction([
       prisma.onRampTransaction.create({
         data: {
-          userId: Number(userId),
-          amount: amount * 100,
+          userId,
+          amount: paise,
           status: "Processing",
           startTime: new Date(),
           provider,
-          token: token,
+          token,
         },
       }),
-
       prisma.balance.update({
-        where: { userId: Number(session.user.id) },
-        data: {
-          locked: { increment: amount * 100 },
-        },
+        where: { userId },
+        data: { locked: { increment: paise } },
       }),
     ]);
-    if (onRampTxns && balance) {
-      return {
-        success: true,
-        message: "OnRampTransactions added.",
-        onRampTxns: {
-          ...onRampTxns,
-          time: onRampTxns.startTime,
-          id: String(onRampTxns.id),
-        },
-        balance,
-      };
-    }
+
+    await simulateBank(token, userId, paise).catch(console.error);
+
+    // read again, because the webhook may have changed these rows
+    const [txn, balance] = await Promise.all([
+      prisma.onRampTransaction.findUniqueOrThrow({ where: { token } }),
+      prisma.balance.findUniqueOrThrow({ where: { userId } }),
+    ]);
+    const { token: _token, ...safeTxn } = txn;
+
     return {
-      success: false,
-      message: "Internal server error",
+      success: true,
+      message: "OnRampTransaction added.",
+      onRampTxns: {
+        ...safeTxn,
+        time: txn.startTime,
+        id: String(txn.id),
+      },
+      balance,
     };
   } catch (error) {
     console.error(error);
