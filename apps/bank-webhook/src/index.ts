@@ -14,6 +14,10 @@ app.use(
   }),
 );
 
+app.get('/', (_req, res) => {
+  res.json({ message: 'bank-webhook is running' });
+});
+
 // 1. Was this sent by someone who knows the secret?
 function isFromBank(req: Request) {
   const secret = config.WEBHOOK_SECRET;
