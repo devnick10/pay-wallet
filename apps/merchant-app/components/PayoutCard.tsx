@@ -1,6 +1,6 @@
-"use client";
-import { createOnRampPayout } from "@/actions/createOnRampPayout";
-import { Button } from "@/components/ui/button";
+'use client';
+import { createOnRampPayout } from '@/actions/createOnRampPayout';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -8,33 +8,33 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { toast } from "@/hooks/use-toast";
-import { addPayout, setlockedamount } from "@repo/store/merchantReducers";
-import { useAppDispatch } from "@repo/store/merchantHooks";
-import { ChangeEvent, useState } from "react";
-import { Input } from "./ui/input";
-import { Label } from "./ui/label";
+} from '@/components/ui/card';
+import { toast } from '@/hooks/use-toast';
+import { addPayout, setlockedamount } from '@repo/store/merchantReducers';
+import { useAppDispatch } from '@repo/store/merchantHooks';
+import { ChangeEvent, useState } from 'react';
+import { Input } from './ui/input';
+import { Label } from './ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "./ui/select";
+} from './ui/select';
 
 const SUPPORTED_BANKS = [
   {
-    name: "HDFC Bank",
+    name: 'HDFC Bank',
   },
   {
-    name: "Axis Bank",
+    name: 'Axis Bank',
   },
 ];
 
 export const PayoutCard = () => {
   const [amount, setAmount] = useState<number>();
-  const [provider, setProvider] = useState(SUPPORTED_BANKS[0]?.name || "");
+  const [provider, setProvider] = useState(SUPPORTED_BANKS[0]?.name || '');
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useAppDispatch();
 
@@ -51,13 +51,13 @@ export const PayoutCard = () => {
         dispatch(setlockedamount(balance.locked));
         dispatch(addPayout(payout));
         toast({
-          description: "Payout add on processing.",
+          description: 'Payout add on processing.',
         });
       }
     } catch (error) {
-      console.error("Error payout money:", error);
+      console.error('Error payout money:', error);
       toast({
-        description: "Internal server error plz try again later.",
+        description: 'Internal server error plz try again later.',
       });
     } finally {
       setIsLoading(false);
@@ -127,7 +127,7 @@ export const PayoutCard = () => {
           disabled={!amount || isLoading}
           className="w-full"
         >
-          {isLoading ? "Processing..." : `Payout ₹${amount || "0"} from Wallet`}
+          {isLoading ? 'Processing...' : `Payout ₹${amount || '0'} from Wallet`}
         </Button>
       </CardFooter>
     </Card>

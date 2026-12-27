@@ -1,5 +1,5 @@
-"use server";
-import prisma from "@repo/db/client";
+'use server';
+import prisma from '@repo/db/client';
 
 export const verifyNumber = async (phoneNumber: string) => {
   try {
@@ -14,7 +14,7 @@ export const verifyNumber = async (phoneNumber: string) => {
     }
     return { success: false };
   } catch (error) {
-    console.error("Number verify error", error);
+    console.error('Number verify error', error);
     return {
       success: false,
     };

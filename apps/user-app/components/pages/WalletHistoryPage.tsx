@@ -4,8 +4,8 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { OnRampTable } from "@/components/OnRamptable";
+} from '@/components/ui/card';
+import { OnRampTable } from '@/components/OnRamptable';
 
 export default function WalletHistoryPage() {
   return (

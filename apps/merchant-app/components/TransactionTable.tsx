@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { ArrowDownLeft } from "lucide-react";
+import { useState } from 'react';
+import { ArrowDownLeft } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -9,9 +9,9 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { SearchBar } from "./SearchBar";
-import { P2PTransfer } from "@/lib/types";
+} from '@/components/ui/table';
+import { SearchBar } from './SearchBar';
+import { P2PTransfer } from '@/lib/types';
 
 interface TransactionsTableProps {
   transfers: P2PTransfer[];
@@ -22,15 +22,15 @@ export function TransactionsTable({
   transfers,
   dateNone,
 }: TransactionsTableProps) {
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchTerm, setSearchTerm] = useState('');
 
   const formatDate = (date: Date) => {
-    return new Intl.DateTimeFormat("en-IN", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      hour: "numeric",
-      minute: "numeric",
+    return new Intl.DateTimeFormat('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
       hour12: true,
     }).format(date);
   };
@@ -70,9 +70,9 @@ export function TransactionsTable({
                       </div>
                     </TableCell>
                     <TableCell className="text-right">
-                      <span className={"text-green-600 dark:text-green-400"}>
-                        {"+"}
-                        {(transfer.amount / 100).toLocaleString("en-IN")}
+                      <span className={'text-green-600 dark:text-green-400'}>
+                        {'+'}
+                        {(transfer.amount / 100).toLocaleString('en-IN')}
                       </span>
                     </TableCell>
                     <TableCell>

@@ -1,9 +1,9 @@
-"use server";
+'use server';
 
-import { authOptions } from "@/app/lib/authOptions";
-import { StoreCategory, StoreData } from "@/lib/types";
-import prisma from "@repo/db/client";
-import { getServerSession } from "next-auth";
+import { authOptions } from '@/app/lib/authOptions';
+import { StoreCategory, StoreData } from '@/lib/types';
+import prisma from '@repo/db/client';
+import { getServerSession } from 'next-auth';
 
 export const addStoreInfo = async (storeData: StoreData) => {
   const session = await getServerSession(authOptions);
@@ -11,14 +11,14 @@ export const addStoreInfo = async (storeData: StoreData) => {
   if (!session || !session.user?.id) {
     return {
       success: false,
-      message: "Unauthorized",
+      message: 'Unauthorized',
     };
   }
 
   if (!Object.values(StoreCategory).includes(storeData.category)) {
     return {
       success: false,
-      message: "Invalid store category",
+      message: 'Invalid store category',
     };
   }
 
@@ -58,13 +58,13 @@ export const addStoreInfo = async (storeData: StoreData) => {
 
     return {
       success: true,
-      message: "Info upserted",
+      message: 'Info upserted',
     };
   } catch (error) {
     console.error(error);
     return {
       success: false,
-      message: "Internal server error",
+      message: 'Internal server error',
     };
   }
 };

@@ -1,4 +1,4 @@
-import { Button } from "./button";
+import { Button } from './button';
 
 interface AppbarProps {
   user?: {
@@ -19,7 +19,7 @@ export function Appbar({ onSignin, onSignout, user }: AppbarProps) {
 
           <div className="">
             <Button onClick={user ? onSignout : onSignin}>
-              {user ? "Logout" : "Login"}
+              {user ? 'Logout' : 'Login'}
             </Button>
           </div>
         </div>

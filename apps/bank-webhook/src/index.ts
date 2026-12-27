@@ -1,8 +1,8 @@
-import "dotenv/config";
-import config from "./config";
-import crypto from "node:crypto";
-import express, { Request } from "express";
-import db from "@repo/db/client";
+import 'dotenv/config';
+import config from './config';
+import crypto from 'node:crypto';
+import express, { Request } from 'express';
+import db from '@repo/db/client';
 
 const app = express();
 
@@ -21,9 +21,9 @@ function isFromBank(req: Request) {
   if (!secret || !raw) return false;
 
   const expected = Buffer.from(
-    crypto.createHmac("sha256", secret).update(raw).digest("hex"),
+    crypto.createHmac('sha256', secret).update(raw).digest('hex'),
   );
-  const received = Buffer.from(String(req.headers["x-signature"] ?? ""));
+  const received = Buffer.from(String(req.headers['x-signature'] ?? ''));
 
   return (
     received.length === expected.length &&
@@ -31,17 +31,17 @@ function isFromBank(req: Request) {
   );
 }
 
-app.post("/hdfcWebhook", async (req, res) => {
+app.post('/hdfcWebhook', async (req, res) => {
   if (!isFromBank(req)) {
     res.status(401).json({
-      message: "Invalid signature",
+      message: 'Invalid signature',
     });
     return;
   }
 
   const token = req.body?.token;
-  if (typeof token !== "string") {
-    res.status(400).json({ message: "Token required" });
+  if (typeof token !== 'string') {
+    res.status(400).json({ message: 'Token required' });
     return;
   }
 
@@ -49,12 +49,12 @@ app.post("/hdfcWebhook", async (req, res) => {
     await db.$transaction(async (tx) => {
       // 2. Amount and user come from our database
       const txn = await tx.onRampTransaction.findUnique({ where: { token } });
-      if (!txn) throw new Error("Unknown token");
+      if (!txn) throw new Error('Unknown token');
 
       // 3. Only one request can move it out of Processing
       const { count } = await tx.onRampTransaction.updateMany({
-        where: { token, status: "Processing" },
-        data: { status: "Success" },
+        where: { token, status: 'Processing' },
+        data: { status: 'Success' },
       });
       if (count === 0) return;
 
@@ -66,33 +66,33 @@ app.post("/hdfcWebhook", async (req, res) => {
         },
       });
     });
-    res.json({ message: "Captured" });
+    res.json({ message: 'Captured' });
   } catch (e) {
     console.error(e);
-    res.status(500).json({ message: "Error while processing webhook" });
+    res.status(500).json({ message: 'Error while processing webhook' });
   }
 });
 
-app.post("/payout/hdfcWebhook", async (req, res) => {
+app.post('/payout/hdfcWebhook', async (req, res) => {
   if (!isFromBank(req)) {
-    res.status(401).json({ message: "Invalid signature" });
+    res.status(401).json({ message: 'Invalid signature' });
     return;
   }
 
   const token = req.body?.token;
-  if (typeof token !== "string") {
-    res.status(400).json({ message: "Token required" });
+  if (typeof token !== 'string') {
+    res.status(400).json({ message: 'Token required' });
     return;
   }
 
   try {
     await db.$transaction(async (tx) => {
       const payout = await tx.payout.findUnique({ where: { token } });
-      if (!payout?.merchantId) throw new Error("Unknown payout");
+      if (!payout?.merchantId) throw new Error('Unknown payout');
 
       const { count } = await tx.payout.updateMany({
-        where: { token, status: "Processing" },
-        data: { status: "Success" },
+        where: { token, status: 'Processing' },
+        data: { status: 'Success' },
       });
       if (count === 0) return;
 
@@ -104,11 +104,11 @@ app.post("/payout/hdfcWebhook", async (req, res) => {
         },
       });
     });
-    res.json({ message: "Captured" });
+    res.json({ message: 'Captured' });
   } catch (e) {
     console.error(e);
-    res.status(500).json({ message: "Error while processing webhook" });
+    res.status(500).json({ message: 'Error while processing webhook' });
   }
 });
 
-app.listen(3003, () => console.log("Server is running at port 3003"));
+app.listen(3003, () => console.log('Server is running at port 3003'));

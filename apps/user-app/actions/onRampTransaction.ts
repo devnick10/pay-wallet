@@ -1,10 +1,10 @@
-"use server";
+'use server';
 
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/lib/authOptions";
-import prisma from "@repo/db/client";
-import { randomUUID } from "crypto";
-import { simulateBank } from "@/lib/dummybank";
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/app/lib/authOptions';
+import prisma from '@repo/db/client';
+import { randomUUID } from 'crypto';
+import { simulateBank } from '@/lib/dummybank';
 
 export async function createOnRampTransaction(
   amount: number,
@@ -15,7 +15,7 @@ export async function createOnRampTransaction(
   if (!userId) {
     return {
       success: false,
-      message: "User not logged in",
+      message: 'User not logged in',
     };
   }
 
@@ -23,7 +23,7 @@ export async function createOnRampTransaction(
   if (!Number.isSafeInteger(paise) || paise <= 0) {
     return {
       success: false,
-      message: "Enter a valid amount",
+      message: 'Enter a valid amount',
     };
   }
 
@@ -35,7 +35,7 @@ export async function createOnRampTransaction(
         data: {
           userId,
           amount: paise,
-          status: "Processing",
+          status: 'Processing',
           startTime: new Date(),
           provider,
           token,
@@ -58,7 +58,7 @@ export async function createOnRampTransaction(
 
     return {
       success: true,
-      message: "OnRampTransaction added.",
+      message: 'OnRampTransaction added.',
       onRampTxns: {
         ...safeTxn,
         time: txn.startTime,
@@ -70,7 +70,7 @@ export async function createOnRampTransaction(
     console.error(error);
     return {
       success: false,
-      message: "Internal server error",
+      message: 'Internal server error',
     };
   }
 }

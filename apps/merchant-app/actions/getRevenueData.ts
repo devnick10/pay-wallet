@@ -1,10 +1,10 @@
-"use server";
+'use server';
 
-import { authOptions } from "@/app/lib/authOptions";
-import { RevenueData } from "@/lib/types";
-import prisma from "@repo/db/client";
-import { endOfDay, startOfDay, subDays } from "date-fns";
-import { getServerSession } from "next-auth";
+import { authOptions } from '@/app/lib/authOptions';
+import { RevenueData } from '@/lib/types';
+import prisma from '@repo/db/client';
+import { endOfDay, startOfDay, subDays } from 'date-fns';
+import { getServerSession } from 'next-auth';
 
 export async function getRevenueData(days: number = 30): Promise<RevenueData> {
   const startDate = subDays(new Date(), days);
@@ -20,7 +20,7 @@ export async function getRevenueData(days: number = 30): Promise<RevenueData> {
 
   try {
     const result = await prisma.p2PTransfer.groupBy({
-      by: ["timestamp"],
+      by: ['timestamp'],
       where: {
         toMerchantId: Number(session.user.id),
         timestamp: {
@@ -32,7 +32,7 @@ export async function getRevenueData(days: number = 30): Promise<RevenueData> {
         amount: true,
       },
       orderBy: {
-        timestamp: "asc",
+        timestamp: 'asc',
       },
     });
 

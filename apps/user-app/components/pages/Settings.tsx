@@ -1,5 +1,5 @@
-import { PersonalInfoCard } from "../PersonalInfoCard";
-import UpdatePasswordCard from "../updatePassowordCard";
+import { PersonalInfoCard } from '../PersonalInfoCard';
+import UpdatePasswordCard from '../updatePassowordCard';
 
 export default function SettingsPage() {
   return (

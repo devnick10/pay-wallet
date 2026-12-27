@@ -1,8 +1,8 @@
-"use client";
-import { Label } from "@radix-ui/react-dropdown-menu";
-import { Store, Upload } from "lucide-react";
-import { useState } from "react";
-import { Button } from "./ui/button";
+'use client';
+import { Label } from '@radix-ui/react-dropdown-menu';
+import { Store, Upload } from 'lucide-react';
+import { useState } from 'react';
+import { Button } from './ui/button';
 import {
   Card,
   CardContent,
@@ -10,7 +10,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "./ui/card";
+} from './ui/card';
 export const StoreBranding = () => {
   const [isLoading, setIsLoading] = useState(false);
 
@@ -19,7 +19,7 @@ export const StoreBranding = () => {
     //TEMP: Simulate API call
     setTimeout(() => {
       setIsLoading(false);
-      alert("Store settings saved successfully!");
+      alert('Store settings saved successfully!');
     }, 1000);
   };
 
@@ -45,7 +45,7 @@ export const StoreBranding = () => {
       </CardContent>
       <CardFooter>
         <Button onClick={handleSave} disabled={isLoading} className="ml-auto">
-          {isLoading ? "Saving..." : "Save Changes"}
+          {isLoading ? 'Saving...' : 'Save Changes'}
         </Button>
       </CardFooter>
     </Card>

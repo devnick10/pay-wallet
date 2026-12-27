@@ -1,11 +1,11 @@
-import { signInSchema } from "@repo/common/common";
-import prisma from "@repo/db/client";
-import bcrypt from "bcrypt";
-import { Session } from "next-auth";
-import { JWT } from "next-auth/jwt";
-import CredentialsProvider from "next-auth/providers/credentials";
+import { signInSchema } from '@repo/common/common';
+import prisma from '@repo/db/client';
+import bcrypt from 'bcrypt';
+import { Session } from 'next-auth';
+import { JWT } from 'next-auth/jwt';
+import CredentialsProvider from 'next-auth/providers/credentials';
 
-declare module "next-auth" {
+declare module 'next-auth' {
   interface Session {
     user: {
       id: string;
@@ -19,23 +19,27 @@ declare module "next-auth" {
 export const authOptions = {
   providers: [
     CredentialsProvider({
-      name: "Credentials",
+      name: 'Credentials',
       credentials: {
-        name: { label: "Name", type: "text", placeholder: "john doe" },
+        name: { label: 'Name', type: 'text', placeholder: 'john doe' },
         phone: {
-          label: "Phone number",
-          type: "text",
-          placeholder: "123123",
+          label: 'Phone number',
+          type: 'text',
+          placeholder: '123123',
           required: true,
         },
         password: {
-          label: "Password",
-          type: "password",
-          placeholder: "***",
+          label: 'Password',
+          type: 'password',
+          placeholder: '***',
           required: true,
         },
       },
-      async authorize(credentials: any) {
+      async authorize(
+        credentials:
+          | Partial<Record<'name' | 'phone' | 'password', unknown>>
+          | undefined,
+      ) {
         const { data, success, error } = signInSchema.safeParse(credentials);
         if (!success) {
           console.error(error);
@@ -95,14 +99,14 @@ export const authOptions = {
       },
     }),
   ],
-  secret: process.env.NEXTAUTH_SECRET || "secret",
+  secret: process.env.NEXTAUTH_SECRET || 'secret',
   pages: {
-    signIn: "/signin",
+    signIn: '/signin',
   },
   callbacks: {
     async session({ token, session }: { token: JWT; session: Session }) {
       if (session.user) {
-        session.user.id = token.sub || "";
+        session.user.id = token.sub || '';
       }
       return session;
     },

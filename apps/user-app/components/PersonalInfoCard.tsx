@@ -1,5 +1,5 @@
-"use client";
-import React, { ChangeEvent, useState } from "react";
+'use client';
+import React, { ChangeEvent, useState } from 'react';
 import {
   Card,
   CardContent,
@@ -7,28 +7,28 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "./ui/card";
-import { Label } from "./ui/label";
-import { Input } from "./ui/input";
-import { Button } from "./ui/button";
-import { useSession } from "next-auth/react";
-import toast from "react-hot-toast";
-import { updateUser } from "@/actions/updateUser";
+} from './ui/card';
+import { Label } from './ui/label';
+import { Input } from './ui/input';
+import { Button } from './ui/button';
+import { useSession } from 'next-auth/react';
+import toast from 'react-hot-toast';
+import { updateUser } from '@/actions/updateUser';
 
 export const PersonalInfoCard = () => {
   const session = useSession();
   const [isLoading, setIsLoading] = useState(false);
-  const [user, setUser] = useState({ name: "", email: "" });
+  const [user, setUser] = useState({ name: '', email: '' });
 
   const handleUserUpdate = async () => {
     setIsLoading(true);
     try {
       const { message, success } = await updateUser(user);
       if (success) toast.success(message);
-      setUser({ name: "", email: "" });
+      setUser({ name: '', email: '' });
     } catch (error) {
       console.error(error);
-      toast.error("User detailed failed to update.");
+      toast.error('User detailed failed to update.');
     } finally {
       setIsLoading(false);
     }
@@ -42,7 +42,7 @@ export const PersonalInfoCard = () => {
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor={"fullName"}>Full Name</Label>
+          <Label htmlFor={'fullName'}>Full Name</Label>
           <Input
             value={user.name || session.data?.user.name}
             onChange={(e: ChangeEvent<HTMLInputElement>) =>
@@ -77,7 +77,7 @@ export const PersonalInfoCard = () => {
           disabled={isLoading}
           className="ml-auto"
         >
-          {isLoading ? "Saving..." : "Save Changes"}
+          {isLoading ? 'Saving...' : 'Save Changes'}
         </Button>
       </CardFooter>
     </Card>

@@ -1,8 +1,8 @@
-"use server";
-import { authOptions } from "@/app/lib/authOptions";
-import { P2PTransfer } from "@/lib/types";
-import prisma from "@repo/db/client";
-import { getServerSession } from "next-auth";
+'use server';
+import { authOptions } from '@/app/lib/authOptions';
+import { P2PTransfer } from '@/lib/types';
+import prisma from '@repo/db/client';
+import { getServerSession } from 'next-auth';
 
 export async function getP2pTransactions(): Promise<P2PTransfer[]> {
   const session = await getServerSession(authOptions);
@@ -37,7 +37,7 @@ export async function getP2pTransactions(): Promise<P2PTransfer[]> {
         },
       },
       orderBy: {
-        timestamp: "desc",
+        timestamp: 'desc',
       },
     });
 
@@ -48,12 +48,12 @@ export async function getP2pTransactions(): Promise<P2PTransfer[]> {
       fromUser: {
         id: t.fromUser.id,
         number: t.fromUser.number.toString(),
-        name: t.fromUser.name || "Unknown",
+        name: t.fromUser.name || 'Unknown',
       },
       toUser: {
         id: t.toUser?.id,
         number: t.toUser?.number,
-        name: t.toUser?.name || "Unknown",
+        name: t.toUser?.name || 'Unknown',
       },
     }));
   } catch (error) {

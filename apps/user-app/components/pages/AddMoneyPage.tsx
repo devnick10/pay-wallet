@@ -1,6 +1,6 @@
-import { AddMoney } from "@/components/AddMoneyCard";
-import { BalanceCard } from "@/components/BalanceCard";
-import { OnRampTransactions } from "@/components/OnRampTransaction";
+import { AddMoney } from '@/components/AddMoneyCard';
+import { BalanceCard } from '@/components/BalanceCard';
+import { OnRampTransactions } from '@/components/OnRampTransaction';
 
 export default function AddMoneyPage() {
   return (

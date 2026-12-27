@@ -1,6 +1,12 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
+  "globalEnv": [
+    "NEXTAUTH_SECRET",
+    "DUMMY_BANK",
+    "WEBHOOK_SECRET",
+    "BANK_WEBHOOK_URL"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
@@ -11,6 +17,10 @@
       "dependsOn": ["^lint"],
       "inputs": ["$TURBO_DEFAULT$", ".eslintrc.json", ".eslintignore"],
       "outputs": []
+    },
+    "lint:fix": {
+      "dependsOn": ["^lint:fix"],
+      "cache": false
     },
     "check-types": {
       "dependsOn": ["^check-types"]
@@ -34,7 +44,7 @@
     "db:deploy": {
       "cache": false
     },
-    "db:seed":{
+    "db:seed": {
       "cache": false
     }
   }

@@ -1,21 +1,21 @@
-"use client";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { signInSchema } from "@repo/common/common";
-import { ArrowLeft, CreditCard, Eye, EyeOff } from "lucide-react";
-import { signIn } from "next-auth/react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import toast from "react-hot-toast";
+'use client';
+import { ThemeToggle } from '@/components/ThemeToggle';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { signInSchema } from '@repo/common/common';
+import { ArrowLeft, CreditCard, Eye, EyeOff } from 'lucide-react';
+import { signIn } from 'next-auth/react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import toast from 'react-hot-toast';
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
-  const [phoneNumber, setPhoneNumber] = useState<string>("");
-  const [password, setPassword] = useState<string>("");
-  const [name, setName] = useState<string>("");
+  const [phoneNumber, setPhoneNumber] = useState<string>('');
+  const [password, setPassword] = useState<string>('');
+  const [name, setName] = useState<string>('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
@@ -28,25 +28,25 @@ export default function LoginPage() {
     if (!success) {
       error.issues
         .reverse()
-        .map((m) => toast.error(m.message || "Validation failed"));
+        .map((m) => toast.error(m.message || 'Validation failed'));
       return null;
     }
 
     try {
       setLoading(true);
 
-      const result = await signIn("credentials", {
+      const result = await signIn('credentials', {
         redirect: false,
         name: data.name,
         phone: data.phone,
         password: data.password,
-        callbackUrl: "/dashboard",
+        callbackUrl: '/dashboard',
       });
 
       if (result?.error) {
         toast.error(
-          result.error === "CredentialsSignin"
-            ? "Invalid credentials"
+          result.error === 'CredentialsSignin'
+            ? 'Invalid credentials'
             : result.error,
         );
         return;
@@ -55,15 +55,15 @@ export default function LoginPage() {
       if (result?.url) {
         // Wait briefly to ensure session is set
         setTimeout(() => {
-          toast.success("Sign in successful");
+          toast.success('Sign in successful');
           router.push(result.url as string);
         }, 100);
       } else {
-        toast.error("Authentication failed - no redirect URL");
+        toast.error('Authentication failed - no redirect URL');
       }
     } catch (error) {
-      console.error("Sign in error:", error);
-      toast.error("An unexpected error occurred");
+      console.error('Sign in error:', error);
+      toast.error('An unexpected error occurred');
     } finally {
       setLoading(false);
     }
@@ -115,7 +115,7 @@ export default function LoginPage() {
                 maxLength={12}
                 inputMode="numeric"
                 onChange={(e) => {
-                  const val = e.target.value.replace(/\D/g, "");
+                  const val = e.target.value.replace(/\D/g, '');
                   setPhoneNumber(val);
                 }}
                 required
@@ -126,7 +126,7 @@ export default function LoginPage() {
               <div className="relative">
                 <Input
                   id="password"
-                  type={showPassword ? "text" : "password"}
+                  type={showPassword ? 'text' : 'password'}
                   placeholder="Enter your password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -145,7 +145,7 @@ export default function LoginPage() {
                     <Eye className="h-4 w-4 text-muted-foreground" />
                   )}
                   <span className="sr-only">
-                    {showPassword ? "Hide password" : "Show password"}
+                    {showPassword ? 'Hide password' : 'Show password'}
                   </span>
                 </Button>
               </div>
@@ -155,7 +155,7 @@ export default function LoginPage() {
               onClick={handleSignin}
               className="w-full"
             >
-              {loading ? "Proccessing..." : "Sign In"}
+              {loading ? 'Proccessing...' : 'Sign In'}
             </Button>
             <div className="relative">
               <div className="absolute inset-0 flex items-center">

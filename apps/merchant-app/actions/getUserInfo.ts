@@ -1,7 +1,7 @@
-"use server";
-import { authOptions } from "@/app/lib/authOptions";
-import prisma from "@repo/db/client";
-import { getServerSession } from "next-auth";
+'use server';
+import { authOptions } from '@/app/lib/authOptions';
+import prisma from '@repo/db/client';
+import { getServerSession } from 'next-auth';
 
 export async function getMerchantInfo() {
   const session = await getServerSession(authOptions);
@@ -31,9 +31,9 @@ export async function getMerchantInfo() {
     return {
       success: false,
       data: {
-        name: "",
-        email: "",
-        number: "",
+        name: '',
+        email: '',
+        number: '',
       },
     };
   } catch (error) {
@@ -41,9 +41,9 @@ export async function getMerchantInfo() {
     return {
       success: false,
       data: {
-        name: "",
-        email: "",
-        number: "",
+        name: '',
+        email: '',
+        number: '',
       },
     };
   }

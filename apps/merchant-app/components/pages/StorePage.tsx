@@ -1,5 +1,5 @@
-import { StoreBranding } from "@/components/StoreBranding";
-import { StoreInfoCard } from "@/components/StoreInfoCard";
+import { StoreBranding } from '@/components/StoreBranding';
+import { StoreInfoCard } from '@/components/StoreInfoCard';
 
 export default function StoreSettingsPage() {
   return (

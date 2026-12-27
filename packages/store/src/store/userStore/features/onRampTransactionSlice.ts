@@ -1,6 +1,6 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-type OnRampStatus = "Success" | "Failure" | "Processing";
+type OnRampStatus = 'Success' | 'Failure' | 'Processing';
 
 interface onRampTxns {
   id: string;
@@ -19,7 +19,7 @@ const initialState: OnRampState = {
 };
 
 const onRampSlice = createSlice({
-  name: "onRampTxns",
+  name: 'onRampTxns',
   initialState,
   reducers: {
     setOnRampTxns: (state, action: PayloadAction<onRampTxns[]>) => {

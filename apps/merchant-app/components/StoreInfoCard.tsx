@@ -1,5 +1,5 @@
-"use client";
-import React, { useEffect, useState } from "react";
+'use client';
+import React, { useEffect, useState } from 'react';
 import {
   Card,
   CardContent,
@@ -7,28 +7,28 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "./ui/card";
-import { Label } from "@/components/ui/label";
-import { Input } from "./ui/input";
-import { Textarea } from "./ui/textarea";
+} from './ui/card';
+import { Label } from '@/components/ui/label';
+import { Input } from './ui/input';
+import { Textarea } from './ui/textarea';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Button } from "./ui/button";
-import { addStoreInfo } from "@/actions/addStoreInfo";
-import { StoreCategory, StoreData } from "@/lib/types";
-import { toast } from "@/hooks/use-toast";
-import { getStoreInfo } from "@/actions/getStoreInfo";
+} from '@/components/ui/select';
+import { Button } from './ui/button';
+import { addStoreInfo } from '@/actions/addStoreInfo';
+import { StoreCategory, StoreData } from '@/lib/types';
+import { toast } from '@/hooks/use-toast';
+import { getStoreInfo } from '@/actions/getStoreInfo';
 
 export const StoreInfoCard = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [storeData, setStoreData] = useState<StoreData>({
-    name: "",
-    description: "",
+    name: '',
+    description: '',
     category: StoreCategory.RETAIL,
   });
   const [storeInfo, setStoreInfo] = useState<StoreData | null>(null);
@@ -40,13 +40,13 @@ export const StoreInfoCard = () => {
 
       if (success) {
         toast({
-          description: "Store information saved.",
+          description: 'Store information saved.',
         });
       }
     } catch (error) {
       console.error(error);
       toast({
-        description: "Internal server error!",
+        description: 'Internal server error!',
       });
     } finally {
       setIsLoading(false);
@@ -65,7 +65,7 @@ export const StoreInfoCard = () => {
       .catch((error) => {
         console.error(error);
         toast({
-          description: "Internal server error!",
+          description: 'Internal server error!',
         });
       })
       .finally(() => {
@@ -83,8 +83,8 @@ export const StoreInfoCard = () => {
         <div className="space-y-2">
           <Label htmlFor="storeName">Store Name</Label>
           <Input
-            id={"storeName"}
-            placeholder={storeInfo?.name || ""}
+            id={'storeName'}
+            placeholder={storeInfo?.name || ''}
             value={storeData.name}
             onChange={(e) =>
               setStoreData((prev) => ({ ...prev, name: e.target.value }))
@@ -94,14 +94,14 @@ export const StoreInfoCard = () => {
         <div className="space-y-2">
           <Label htmlFor="storeDescription">Store Description</Label>
           <Textarea
-            id={"storeDescription"}
+            id={'storeDescription'}
             value={storeData.description}
             onChange={(e) =>
               setStoreData((prev) => ({ ...prev, description: e.target.value }))
             }
             placeholder={
               storeInfo?.description ||
-              "A cozy cafe serving freshly brewed coffee and homemade pastries."
+              'A cozy cafe serving freshly brewed coffee and homemade pastries.'
             }
           />
         </div>
@@ -117,7 +117,7 @@ export const StoreInfoCard = () => {
           >
             <SelectTrigger>
               <SelectValue
-                placeholder={storeInfo?.category || "Select category"}
+                placeholder={storeInfo?.category || 'Select category'}
               />
             </SelectTrigger>
             <SelectContent>
@@ -137,7 +137,7 @@ export const StoreInfoCard = () => {
       </CardContent>
       <CardFooter>
         <Button onClick={handleSave} disabled={isLoading} className="ml-auto">
-          {isLoading ? "Saving..." : "Save Changes"}
+          {isLoading ? 'Saving...' : 'Save Changes'}
         </Button>
       </CardFooter>
     </Card>

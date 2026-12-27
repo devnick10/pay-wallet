@@ -1,8 +1,8 @@
-"use server";
-import { authOptions } from "@/app/lib/authOptions";
-import { UpdateMerchantData } from "@/lib/types";
-import prisma from "@repo/db/client";
-import { getServerSession } from "next-auth";
+'use server';
+import { authOptions } from '@/app/lib/authOptions';
+import { UpdateMerchantData } from '@/lib/types';
+import prisma from '@repo/db/client';
+import { getServerSession } from 'next-auth';
 
 export const updateProfile = async (data: UpdateMerchantData) => {
   const session = await getServerSession(authOptions);
@@ -22,13 +22,13 @@ export const updateProfile = async (data: UpdateMerchantData) => {
 
     return {
       success: true,
-      message: "Profile updated successfully",
+      message: 'Profile updated successfully',
     };
   } catch (error) {
-    console.error("Profile update error:", error);
+    console.error('Profile update error:', error);
     return {
       success: false,
-      message: "Failed to update profile",
+      message: 'Failed to update profile',
     };
   }
 };

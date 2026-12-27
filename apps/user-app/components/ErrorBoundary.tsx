@@ -1,8 +1,8 @@
-"use client";
-import { Button } from "@/components/ui/button";
-import ErrorType from "next/error";
-import { useRouter } from "next/navigation";
-import React, { startTransition } from "react";
+'use client';
+import { Button } from '@/components/ui/button';
+import ErrorType from 'next/error';
+import { useRouter } from 'next/navigation';
+import React, { startTransition } from 'react';
 
 export default function ErrorBoundary({
   err,

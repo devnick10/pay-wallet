@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useRef, useState } from "react";
-import { Download, QrCode, Share2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useRef, useState } from 'react';
+import { Download, QrCode, Share2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -10,26 +10,26 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import QRCode from "react-qr-code";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { toast } from "@/hooks/use-toast";
+} from '@/components/ui/card';
+import QRCode from 'react-qr-code';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { toast } from '@/hooks/use-toast';
 
 export default function GenerateQRPage() {
-  const [amount, setAmount] = useState("");
-  const [description, setDescription] = useState("");
-  const [qrValue, setQrValue] = useState("");
-  const upiId = "paywallet.upi@id"; //Temprory hardcode
+  const [amount, setAmount] = useState('');
+  const [description, setDescription] = useState('');
+  const [qrValue, setQrValue] = useState('');
+  const upiId = 'paywallet.upi@id'; //Temprory hardcode
   const qrComponent = useRef(null);
 
   const handleGenerateQR = () => {
     if (!amount) {
       toast({
-        title: "Error",
-        description: "Please enter an amount",
-        variant: "destructive",
+        title: 'Error',
+        description: 'Please enter an amount',
+        variant: 'destructive',
       });
       return;
     }
@@ -42,15 +42,15 @@ export default function GenerateQRPage() {
   const generateUpiPaymentLink = (
     upiId: string,
     amount: string,
-    note: string = "",
+    note: string = '',
   ) => {
     // Format according to UPI standards
     const params = new URLSearchParams();
-    params.set("pa", upiId);
-    params.set("pn", "paywallet"); // Payee name
-    params.set("am", amount);
-    params.set("cu", "INR");
-    if (note) params.set("tn", note);
+    params.set('pa', upiId);
+    params.set('pn', 'paywallet'); // Payee name
+    params.set('am', amount);
+    params.set('cu', 'INR');
+    if (note) params.set('tn', note);
 
     return `upi://pay?${params.toString()}`;
   };
@@ -60,16 +60,16 @@ export default function GenerateQRPage() {
     // @ts-expect-error temprory
     const svg = qrComponent as SVGSVGElement;
     const svgData = new XMLSerializer().serializeToString(svg);
-    const canvas = document.createElement("canvas");
-    const ctx = canvas.getContext("2d");
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
     const img = new Image();
 
     img.onload = () => {
       canvas.width = img.width;
       canvas.height = img.height;
       ctx?.drawImage(img, 0, 0);
-      const pngFile = canvas.toDataURL("image/png");
-      const downloadLink = document.createElement("a");
+      const pngFile = canvas.toDataURL('image/png');
+      const downloadLink = document.createElement('a');
       downloadLink.download = `payment-qr-${amount}.png`;
       downloadLink.href = pngFile;
       downloadLink.click();
@@ -207,7 +207,7 @@ export default function GenerateQRPage() {
                         // Fallback if Web Share API not supported
                         navigator.clipboard.writeText(qrValue);
                         toast({
-                          description: "Payment link copied to clipboard",
+                          description: 'Payment link copied to clipboard',
                         });
                       })
                   }

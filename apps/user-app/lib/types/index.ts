@@ -3,7 +3,7 @@ export interface OnRampTransaction {
   time: Date;
   provider: string;
   amount: number;
-  status: "Success" | "Failure" | "Processing";
+  status: 'Success' | 'Failure' | 'Processing';
 }
 
 export interface P2PTransfer {

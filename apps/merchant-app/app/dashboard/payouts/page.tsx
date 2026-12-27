@@ -1,5 +1,5 @@
-import React from "react";
-import PayoutsPage from "@/components/pages/PayoutPage";
+import React from 'react';
+import PayoutsPage from '@/components/pages/PayoutPage';
 
 const page = () => {
   return <PayoutsPage />;

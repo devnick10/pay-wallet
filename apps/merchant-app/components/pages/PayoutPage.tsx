@@ -1,15 +1,15 @@
-"use client";
-import { getBalance } from "@/actions/getBalance";
-import { getPayout } from "@/actions/getPayouts";
-import { PayoutCard } from "@/components/PayoutCard";
-import { Button } from "@/components/ui/button";
+'use client';
+import { getBalance } from '@/actions/getBalance';
+import { getPayout } from '@/actions/getPayouts';
+import { PayoutCard } from '@/components/PayoutCard';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -17,21 +17,21 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { toast } from "@/hooks/use-toast";
+} from '@/components/ui/table';
+import { toast } from '@/hooks/use-toast';
 import {
   useBalance,
   usePayouts,
   useAppDispatch,
-} from "@repo/store/merchantHooks";
+} from '@repo/store/merchantHooks';
 import {
   setamount,
   setlockedamount,
   setPayouts,
-} from "@repo/store/merchantReducers";
+} from '@repo/store/merchantReducers';
 
-import { Calendar, Download, Wallet } from "lucide-react";
-import { useEffect } from "react";
+import { Calendar, Download, Wallet } from 'lucide-react';
+import { useEffect } from 'react';
 
 export default function PayoutsPage() {
   const dispatch = useAppDispatch();
@@ -50,7 +50,7 @@ export default function PayoutsPage() {
         console.error(err);
         dispatch(setPayouts([]));
         toast({
-          description: "Something went wrong!",
+          description: 'Something went wrong!',
         });
       });
   }, [dispatch]);
@@ -82,7 +82,7 @@ export default function PayoutsPage() {
             </CardHeader>
             <CardContent>
               <p className="text-3xl font-bold">
-                ₹{(amount / 100).toLocaleString("en-IN")}
+                ₹{(amount / 100).toLocaleString('en-IN')}
               </p>
             </CardContent>
           </Card>
@@ -98,7 +98,7 @@ export default function PayoutsPage() {
             </CardHeader>
             <CardContent>
               <p className="text-3xl font-bold">
-                ₹{(locked / 100).toLocaleString("en-IN")}
+                ₹{(locked / 100).toLocaleString('en-IN')}
               </p>
             </CardContent>
           </Card>
@@ -144,7 +144,7 @@ export default function PayoutsPage() {
                       {payout.startTime.toLocaleDateString()}
                     </TableCell>
                     <TableCell>
-                      ₹{(payout.amount / 100).toLocaleString("en-IN")}
+                      ₹{(payout.amount / 100).toLocaleString('en-IN')}
                     </TableCell>
                     <TableCell>{payout.provider}</TableCell>
                     <TableCell>

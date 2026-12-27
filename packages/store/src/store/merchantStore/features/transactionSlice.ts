@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 export interface P2PTransfer {
   id: number;
@@ -19,7 +19,7 @@ const initialState: transactions = {
 };
 
 const transactionSlice = createSlice({
-  name: "transactions",
+  name: 'transactions',
   initialState,
   reducers: {
     setTransactions: (state, action: PayloadAction<P2PTransfer[]>) => {

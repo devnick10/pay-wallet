@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { getOnRampTransactions } from "@/actions/getOnRampTransactions";
-import { SearchBar } from "@/components/SearchBar";
+import { getOnRampTransactions } from '@/actions/getOnRampTransactions';
+import { SearchBar } from '@/components/SearchBar';
 import {
   Table,
   TableBody,
@@ -9,14 +9,14 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { useOnRampTxns } from "@repo/store/userHooks";
-import { setOnRampTxns } from "@repo/store/userReducers";
-import { useAppDispatch } from "@repo/store/userHooks";
-import { useEffect, useState } from "react";
+} from '@/components/ui/table';
+import { useOnRampTxns } from '@repo/store/userHooks';
+import { setOnRampTxns } from '@repo/store/userReducers';
+import { useAppDispatch } from '@repo/store/userHooks';
+import { useEffect, useState } from 'react';
 
 export function OnRampTable() {
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchTerm, setSearchTerm] = useState('');
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const dispatch = useAppDispatch();
   const transactions = useOnRampTxns().onRampTxns;
@@ -28,7 +28,7 @@ export function OnRampTable() {
         const data = await getOnRampTransactions();
         dispatch(setOnRampTxns(data));
       } catch (error) {
-        console.error("Failed to fetch transactions:", error);
+        console.error('Failed to fetch transactions:', error);
       } finally {
         setIsLoading(false);
       }
@@ -44,26 +44,26 @@ export function OnRampTable() {
   });
 
   const formatDate = (date: Date) => {
-    return new Intl.DateTimeFormat("en-IN", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      hour: "numeric",
-      minute: "numeric",
+    return new Intl.DateTimeFormat('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
       hour12: true,
     }).format(date);
   };
 
-  const getStatusBadge = (status: "Success" | "Failure" | "Processing") => {
+  const getStatusBadge = (status: 'Success' | 'Failure' | 'Processing') => {
     switch (status) {
-      case "Success":
-        return "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300";
-      case "Processing":
-        return "bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300";
-      case "Failure":
-        return "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300";
+      case 'Success':
+        return 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300';
+      case 'Processing':
+        return 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300';
+      case 'Failure':
+        return 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300';
       default:
-        return "bg-gray-100 text-gray-700 dark:bg-gray-900 dark:text-gray-300";
+        return 'bg-gray-100 text-gray-700 dark:bg-gray-900 dark:text-gray-300';
     }
   };
 
@@ -99,7 +99,7 @@ export function OnRampTable() {
                     {transaction.provider}
                   </TableCell>
                   <TableCell className="text-right">
-                    ₹{(transaction.amount / 100).toLocaleString("en-IN")}
+                    ₹{(transaction.amount / 100).toLocaleString('en-IN')}
                   </TableCell>
                   <TableCell>
                     <div

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from 'next/link';
 import {
   ArrowRight,
   CheckCircle2,
@@ -6,9 +6,9 @@ import {
   Send,
   Shield,
   Smartphone,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { AppbarClient } from "@/components/AppbarClient";
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { AppbarClient } from '@/components/AppbarClient';
 
 export default function LandingPage() {
   return (

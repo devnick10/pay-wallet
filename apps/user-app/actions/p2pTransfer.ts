@@ -1,12 +1,15 @@
-"use server";
+'use server';
 
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/lib/authOptions";
-import prisma from "@repo/db/client";
-import { p2pTransferSchema } from "@repo/common/common";
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/app/lib/authOptions';
+import prisma from '@repo/db/client';
+import { p2pTransferSchema } from '@repo/common/common';
 
 export async function p2pTransfer(phone: string, amount: number) {
-  const { success, data, error } = p2pTransferSchema.safeParse({ phone, amount });
+  const { success, data, error } = p2pTransferSchema.safeParse({
+    phone,
+    amount,
+  });
   if (!success) {
     return { success: false, message: error.issues[0]?.message };
   }
@@ -17,7 +20,7 @@ export async function p2pTransfer(phone: string, amount: number) {
   if (!sender?.id) {
     return {
       success: false,
-      message: "Unauthorized",
+      message: 'Unauthorized',
     };
   }
 
@@ -29,12 +32,12 @@ export async function p2pTransfer(phone: string, amount: number) {
   if (!toUser && !toMerchant) {
     return {
       success: false,
-      message: "Invalid user or merchant phone number",
+      message: 'Invalid user or merchant phone number',
     };
   }
 
   if (toUser?.id === Number(sender.id)) {
-    return { success: false, message: "You cannot send money to yourself" };
+    return { success: false, message: 'You cannot send money to yourself' };
   }
 
   try {
@@ -48,7 +51,7 @@ export async function p2pTransfer(phone: string, amount: number) {
       });
 
       if (!fromBalance || fromBalance.amount < amountInINR) {
-        throw new Error("Insufficient funds");
+        throw new Error('Insufficient funds');
       }
 
       // Deduct from sender
@@ -80,12 +83,12 @@ export async function p2pTransfer(phone: string, amount: number) {
           fromUser: {
             id: p2p.fromUserId,
             number: sender.email?.toString(),
-            name: sender.name || "Unknown",
+            name: sender.name || 'Unknown',
           },
           toUser: {
             id: p2p.toUserId ?? undefined,
             number: toUser.number || undefined,
-            name: toUser.name || "Unknown",
+            name: toUser.name || 'Unknown',
           },
         };
       } else if (toMerchant) {
@@ -110,12 +113,12 @@ export async function p2pTransfer(phone: string, amount: number) {
           fromUser: {
             id: p2p.fromUserId,
             number: sender.email?.toString(),
-            name: sender.name || "Unknown",
+            name: sender.name || 'Unknown',
           },
           toUser: {
             id: p2p.toMerchantId ?? undefined,
             number: toMerchant.number || undefined,
-            name: toMerchant.name || "Unknown",
+            name: toMerchant.name || 'Unknown',
           },
         };
       }
@@ -123,17 +126,17 @@ export async function p2pTransfer(phone: string, amount: number) {
 
     return {
       success: true,
-      message: "Transfer successful",
+      message: 'Transfer successful',
       p2p,
     };
   } catch (error) {
-    console.error("Transfer failed:", error);
+    console.error('Transfer failed:', error);
     return {
       success: false,
       message:
-        error instanceof Error && error.message === "Insufficient funds"
+        error instanceof Error && error.message === 'Insufficient funds'
           ? error.message
-          : "Error during transfer",
+          : 'Error during transfer',
     };
   }
 }

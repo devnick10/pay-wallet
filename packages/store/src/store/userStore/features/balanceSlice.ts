@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 const initialState = {
   amount: 0,
@@ -6,7 +6,7 @@ const initialState = {
 };
 
 const amountSlice = createSlice({
-  name: "balance",
+  name: 'balance',
   initialState,
   reducers: {
     setamount: (state, action: PayloadAction<number>) => {

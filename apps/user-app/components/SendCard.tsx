@@ -1,6 +1,6 @@
-"use client";
-import { p2pTransfer } from "@/actions/p2pTransfer";
-import { Button } from "@/components/ui/button";
+'use client';
+import { p2pTransfer } from '@/actions/p2pTransfer';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -8,18 +8,18 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { p2pTransferSchema } from "@repo/common/common";
-import { useAppDispatch } from "@repo/store/userHooks";
-import { addP2pTransaction } from "@repo/store/userReducers";
-import { useState } from "react";
-import toast from "react-hot-toast";
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { p2pTransferSchema } from '@repo/common/common';
+import { useAppDispatch } from '@repo/store/userHooks';
+import { addP2pTransaction } from '@repo/store/userReducers';
+import { useState } from 'react';
+import toast from 'react-hot-toast';
 
 export default function SendCard() {
-  const [number, setNumber] = useState("");
-  const [amount, setAmount] = useState<string>("");
+  const [number, setNumber] = useState('');
+  const [amount, setAmount] = useState<string>('');
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useAppDispatch();
 
@@ -34,7 +34,7 @@ export default function SendCard() {
     if (!success) {
       error.issues
         .reverse()
-        .map((m) => toast.error(m.message || "Validation failed"));
+        .map((m) => toast.error(m.message || 'Validation failed'));
       return null;
     }
 
@@ -46,15 +46,15 @@ export default function SendCard() {
       );
       if (success && p2p) {
         dispatch(addP2pTransaction(p2p));
-        setNumber("");
-        setAmount("");
+        setNumber('');
+        setAmount('');
         toast.success(message);
         return;
       }
-      toast.success(message || "Internal server error");
+      toast.success(message || 'Internal server error');
     } catch (error) {
-      toast.success("Transfer failed!");
-      console.error("Transfer failed:", error);
+      toast.success('Transfer failed!');
+      console.error('Transfer failed:', error);
     } finally {
       setIsLoading(false);
     }
@@ -78,7 +78,7 @@ export default function SendCard() {
             maxLength={12}
             value={number}
             onChange={(e) => {
-              const val = e.target.value.replace(/\D/g, "");
+              const val = e.target.value.replace(/\D/g, '');
               setNumber(val);
             }}
           />
@@ -93,7 +93,7 @@ export default function SendCard() {
             placeholder="Enter amount"
             value={amount}
             onChange={(e) => {
-              const val = e.target.value.replace(/\D/g, "");
+              const val = e.target.value.replace(/\D/g, '');
               setAmount(val);
             }}
           />
@@ -118,7 +118,7 @@ export default function SendCard() {
           disabled={!number || !amount || isLoading}
           className="w-full"
         >
-          {isLoading ? "Processing..." : `Send ₹${amount || "0"}`}
+          {isLoading ? 'Processing...' : `Send ₹${amount || '0'}`}
         </Button>
       </CardFooter>
     </Card>

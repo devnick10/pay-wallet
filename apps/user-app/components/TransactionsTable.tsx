@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { getP2pTransactions } from "@/actions/getP2pTransactions";
+import { getP2pTransactions } from '@/actions/getP2pTransactions';
 import {
   Table,
   TableBody,
@@ -8,13 +8,13 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { setP2pTransactions } from "@repo/store/userReducers";
-import { ArrowDownLeft } from "lucide-react";
-import { useSession } from "next-auth/react";
-import { useEffect, useState } from "react";
-import { SearchBar } from "./SearchBar";
-import { useAppDispatch, useP2pTransactions } from "@repo/store/userHooks";
+} from '@/components/ui/table';
+import { setP2pTransactions } from '@repo/store/userReducers';
+import { ArrowDownLeft } from 'lucide-react';
+import { useSession } from 'next-auth/react';
+import { useEffect, useState } from 'react';
+import { SearchBar } from './SearchBar';
+import { useAppDispatch, useP2pTransactions } from '@repo/store/userHooks';
 
 export function TransactionsTable({
   dateNone,
@@ -23,9 +23,9 @@ export function TransactionsTable({
   dateNone?: boolean;
   recentp2p?: boolean;
 }) {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [filterType, setFilterType] = useState<"all" | "sent" | "received">(
-    "all",
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filterType, setFilterType] = useState<'all' | 'sent' | 'received'>(
+    'all',
   );
   const currentUserNumber = useSession().data?.user.email;
   const dispatch = useAppDispatch();
@@ -59,20 +59,20 @@ export function TransactionsTable({
 
     // Filter matches
     const matchesFilter =
-      filterType === "all" ||
-      (filterType === "sent" && isSent) ||
-      (filterType === "received" && !isSent);
+      filterType === 'all' ||
+      (filterType === 'sent' && isSent) ||
+      (filterType === 'received' && !isSent);
 
     return matchesSearch && matchesFilter;
   });
 
   const formatDate = (date: Date) => {
-    return new Intl.DateTimeFormat("en-IN", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      hour: "numeric",
-      minute: "numeric",
+    return new Intl.DateTimeFormat('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
       hour12: true,
     }).format(date);
   };
@@ -84,7 +84,7 @@ export function TransactionsTable({
         filterType={filterType}
         onSearchChange={setSearchTerm}
         onFilterChange={(value) =>
-          setFilterType(value as "all" | "sent" | "received")
+          setFilterType(value as 'all' | 'sent' | 'received')
         }
       />
 
@@ -118,8 +118,8 @@ export function TransactionsTable({
                     {!dateNone && (
                       <TableCell>{formatDate(transfer.timestamp)}</TableCell>
                     )}
-                    <TableCell>{counterparty.name || "Unknown"}</TableCell>
-                    <TableCell>{counterparty.number || "N/A"}</TableCell>
+                    <TableCell>{counterparty.name || 'Unknown'}</TableCell>
+                    <TableCell>{counterparty.number || 'N/A'}</TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
                         {isSent ? (
@@ -143,12 +143,12 @@ export function TransactionsTable({
                       <span
                         className={
                           isSent
-                            ? "text-red-600 dark:text-red-400"
-                            : "text-green-600 dark:text-green-400"
+                            ? 'text-red-600 dark:text-red-400'
+                            : 'text-green-600 dark:text-green-400'
                         }
                       >
-                        {isSent ? "-" : "+"}
-                        {amountInRupees.toLocaleString("en-IN")}
+                        {isSent ? '-' : '+'}
+                        {amountInRupees.toLocaleString('en-IN')}
                       </span>
                     </TableCell>
                     <TableCell>

@@ -1,11 +1,11 @@
-import crypto from "node:crypto";
+import crypto from 'node:crypto';
 
 export async function simulateBank(
   token: string,
   userId: number,
   paise: number,
 ) {
-  if (process.env.DUMMY_BANK !== "true") return;
+  if (process.env.DUMMY_BANK !== 'true') return;
 
   const body = JSON.stringify({
     token,
@@ -14,13 +14,13 @@ export async function simulateBank(
   });
 
   const signature = crypto
-    .createHmac("sha256", process.env.WEBHOOK_SECRET!)
+    .createHmac('sha256', process.env.WEBHOOK_SECRET!)
     .update(body)
-    .digest("hex");
+    .digest('hex');
 
   const res = await fetch(`${process.env.BANK_WEBHOOK_URL}/hdfcWebhook`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-signature": signature },
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-signature': signature },
     body,
     signal: AbortSignal.timeout(5000),
   });

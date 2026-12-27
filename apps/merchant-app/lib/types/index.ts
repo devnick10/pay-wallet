@@ -8,7 +8,7 @@ export interface P2PTransfer {
   };
 }
 
-type OnRampStatus = "Success" | "Failure" | "Processing";
+type OnRampStatus = 'Success' | 'Failure' | 'Processing';
 
 export interface Payouts {
   id: number;
@@ -27,12 +27,12 @@ export interface UpdateMerchantData {
 }
 
 export enum StoreCategory {
-  FOOD = "Food",
-  RETAIL = "Retail",
-  SERVICES = "Services",
-  GROCERY = "Grocery",
-  ELECTRONICS = "Electronics",
-  OTHER = "Other",
+  FOOD = 'Food',
+  RETAIL = 'Retail',
+  SERVICES = 'Services',
+  GROCERY = 'Grocery',
+  ELECTRONICS = 'Electronics',
+  OTHER = 'Other',
 }
 
 export interface StoreData {

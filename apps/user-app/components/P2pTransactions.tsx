@@ -1,8 +1,8 @@
-import { authOptions } from "@/app/lib/authOptions";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { P2PTransfer } from "@/lib/types";
-import { ArrowUpRight, ArrowDownLeft } from "lucide-react";
-import { getServerSession } from "next-auth";
+import { authOptions } from '@/app/lib/authOptions';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { P2PTransfer } from '@/lib/types';
+import { ArrowUpRight, ArrowDownLeft } from 'lucide-react';
+import { getServerSession } from 'next-auth';
 
 export const P2pTransactions = async ({
   transactions,
@@ -45,8 +45,8 @@ export const P2pTransactions = async ({
                 <div
                   className={`p-2 rounded-full ${
                     isSent
-                      ? "bg-red-100 dark:bg-red-900/50"
-                      : "bg-green-100 dark:bg-green-900/50"
+                      ? 'bg-red-100 dark:bg-red-900/50'
+                      : 'bg-green-100 dark:bg-green-900/50'
                   }`}
                 >
                   {isSent ? (
@@ -58,16 +58,16 @@ export const P2pTransactions = async ({
                 <div>
                   <div className="font-medium">
                     {isSent
-                      ? `Sent to ${otherParty.name || otherParty.number || "Unknown"}`
-                      : `Received from ${otherParty.name || otherParty.number || "Unknown"}`}
+                      ? `Sent to ${otherParty.name || otherParty.number || 'Unknown'}`
+                      : `Received from ${otherParty.name || otherParty.number || 'Unknown'}`}
                   </div>
                   <div className="text-sm text-muted-foreground">
-                    {new Date(t.timestamp).toLocaleDateString("en-IN", {
-                      year: "numeric",
-                      month: "short",
-                      day: "numeric",
-                      hour: "2-digit",
-                      minute: "2-digit",
+                    {new Date(t.timestamp).toLocaleDateString('en-IN', {
+                      year: 'numeric',
+                      month: 'short',
+                      day: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit',
                       hour12: true,
                     })}
                   </div>
@@ -76,11 +76,11 @@ export const P2pTransactions = async ({
               <div
                 className={`font-semibold ${
                   isSent
-                    ? "text-red-600 dark:text-red-400"
-                    : "text-green-600 dark:text-green-400"
+                    ? 'text-red-600 dark:text-red-400'
+                    : 'text-green-600 dark:text-green-400'
                 }`}
               >
-                {isSent ? "-" : "+"}₹{amount}
+                {isSent ? '-' : '+'}₹{amount}
               </div>
             </div>
           );
