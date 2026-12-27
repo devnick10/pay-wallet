@@ -1,5 +1,5 @@
-import LandingHeader from "@/components/LandingHeader";
-import { Button } from "@/components/ui/button";
+import LandingHeader from '@/components/LandingHeader';
+import { Button } from '@/components/ui/button';
 import {
   ArrowRight,
   BarChart3,
@@ -8,8 +8,8 @@ import {
   QrCode,
   Shield,
   Smartphone,
-} from "lucide-react";
-import Link from "next/link";
+} from 'lucide-react';
+import Link from 'next/link';
 
 export default function LandingPage() {
   return (
@@ -36,7 +36,7 @@ export default function LandingPage() {
                 <div className="flex flex-col gap-2 min-[400px]:flex-row">
                   <Link href="/signin">
                     <Button size="lg" className="gap-1">
-                      Start Accepting Payments{" "}
+                      Start Accepting Payments{' '}
                       <ArrowRight className="h-4 w-4" />
                     </Button>
                   </Link>

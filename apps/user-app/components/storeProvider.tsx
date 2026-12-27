@@ -1,7 +1,7 @@
-"use client";
-import { useRef } from "react";
-import { Provider } from "react-redux";
-import { AppStore, makeStore } from "@repo/store/userStore";
+'use client';
+import { useRef } from 'react';
+import { Provider } from 'react-redux';
+import { AppStore, makeStore } from '@repo/store/userStore';
 
 export default function StoreProvider({
   children,

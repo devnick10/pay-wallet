@@ -1,9 +1,9 @@
-"use server";
+'use server';
 
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/lib/authOptions";
-import prisma from "@repo/db/client";
-import { randomUUID } from "crypto";
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/app/lib/authOptions';
+import prisma from '@repo/db/client';
+import { randomUUID } from 'crypto';
 
 export async function createOnRampPayout(amount: number, provider: string) {
   const token = randomUUID();
@@ -12,7 +12,7 @@ export async function createOnRampPayout(amount: number, provider: string) {
   if (!merchantId) {
     return {
       success: false,
-      message: "User not logged in",
+      message: 'User not logged in',
     };
   }
   try {
@@ -21,7 +21,7 @@ export async function createOnRampPayout(amount: number, provider: string) {
         data: {
           merchantId: Number(merchantId),
           amount: amount * 100,
-          status: "Processing",
+          status: 'Processing',
           startTime: new Date(),
           provider,
           token: token,
@@ -38,20 +38,20 @@ export async function createOnRampPayout(amount: number, provider: string) {
     if (payout && balance) {
       return {
         success: true,
-        message: "On ramp payout added",
+        message: 'On ramp payout added',
         payout,
         balance,
       };
     }
     return {
       success: false,
-      message: "Internal server error",
+      message: 'Internal server error',
     };
   } catch (error) {
     console.error(error);
     return {
       success: false,
-      message: "Internal server error",
+      message: 'Internal server error',
     };
   }
 }

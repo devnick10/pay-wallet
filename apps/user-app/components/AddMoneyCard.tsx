@@ -1,6 +1,6 @@
-"use client";
-import { createOnRampTransaction } from "@/actions/onRampTransaction";
-import { Button } from "@/components/ui/button";
+'use client';
+import { createOnRampTransaction } from '@/actions/onRampTransaction';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -8,39 +8,40 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { onRampTransactionSchema } from "@repo/common/common";
-import { useAppDispatch } from "@repo/store/userHooks";
-import { addOnRampTxns } from "@repo/store/userReducers";
-import { ChangeEvent, useState } from "react";
-import toast from "react-hot-toast";
-import { Input } from "./ui/input";
-import { Label } from "./ui/label";
+} from '@/components/ui/card';
+import { onRampTransactionSchema } from '@repo/common/common';
+import { useAppDispatch } from '@repo/store/userHooks';
+import {
+  addOnRampTxns,
+  setamount,
+  setlockedamount,
+} from '@repo/store/userReducers';
+import { ChangeEvent, useState } from 'react';
+import toast from 'react-hot-toast';
+import { Input } from './ui/input';
+import { Label } from './ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "./ui/select";
+} from './ui/select';
 
 const SUPPORTED_BANKS = [
   {
-    name: "HDFC Bank",
-    redirectUrl: "https://netbanking.hdfcbank.com",
+    name: 'HDFC Bank',
+    redirectUrl: 'https://netbanking.hdfcbank.com',
   },
   {
-    name: "Axis Bank",
-    redirectUrl: "https://www.axisbank.com/",
+    name: 'Axis Bank',
+    redirectUrl: 'https://www.axisbank.com/',
   },
 ];
 
 export const AddMoney = () => {
-  const [redirectUrl, setRedirectUrl] = useState(
-    SUPPORTED_BANKS[0]?.redirectUrl,
-  );
-  const [amount, setAmount] = useState<string>("");
-  const [provider, setProvider] = useState(SUPPORTED_BANKS[0]?.name || "");
+  const [amount, setAmount] = useState<string>('');
+  const [provider, setProvider] = useState(SUPPORTED_BANKS[0]?.name || '');
   const [isLoading, setIsLoading] = useState(false);
 
   const dispatch = useAppDispatch();
@@ -54,7 +55,7 @@ export const AddMoney = () => {
     if (!success) {
       error.issues
         .reverse()
-        .map((m) => toast.error(m.message || "Validation failed"));
+        .map((m) => toast.error(m.message || 'Validation failed'));
       return null;
     }
 
@@ -66,11 +67,13 @@ export const AddMoney = () => {
       );
       if (success && onRampTxns && balance) {
         dispatch(addOnRampTxns(onRampTxns));
+        dispatch(setamount(balance.amount));
+        dispatch(setlockedamount(balance.locked));
       }
-      window.location.href = redirectUrl || "";
+      // window.location.href = redirectUrl || "";
       toast.success("Plz wait till trasaction success,it's take few minutes");
     } catch (error) {
-      console.error("Error adding money:", error);
+      console.error('Error adding money:', error);
     } finally {
       setIsLoading(false);
     }
@@ -96,7 +99,7 @@ export const AddMoney = () => {
             value={amount}
             inputMode="numeric"
             onChange={(e: ChangeEvent<HTMLInputElement>) => {
-              const val = e.target.value.replace(/\D/g, "");
+              const val = e.target.value.replace(/\D/g, '');
               setAmount(val);
             }}
           />
@@ -116,13 +119,7 @@ export const AddMoney = () => {
         <div className="space-y-2">
           <Label htmlFor="bank">Select Bank</Label>
           <Select
-            onValueChange={(value) => {
-              const bank = SUPPORTED_BANKS.find((x) => x.name === value);
-              if (bank) {
-                setRedirectUrl(bank.redirectUrl);
-                setProvider(bank.name);
-              }
-            }}
+            onValueChange={(value) => setProvider(value)}
             value={provider}
           >
             <SelectTrigger id="bank">
@@ -144,7 +141,7 @@ export const AddMoney = () => {
           disabled={!amount || isLoading}
           className="w-full"
         >
-          {isLoading ? "Processing..." : `Add ₹${amount || "0"} to Wallet`}
+          {isLoading ? 'Processing...' : `Add ₹${amount || '0'} to Wallet`}
         </Button>
       </CardFooter>
     </Card>

@@ -1,6 +1,6 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-type OnRampStatus = "Success" | "Failure" | "Processing";
+type OnRampStatus = 'Success' | 'Failure' | 'Processing';
 
 interface Payouts {
   id: number;
@@ -21,7 +21,7 @@ const initialState: PayoutState = {
 };
 
 const payoutSlice = createSlice({
-  name: "payouts",
+  name: 'payouts',
   initialState,
   reducers: {
     setPayouts: (state, action: PayloadAction<Payouts[]>) => {

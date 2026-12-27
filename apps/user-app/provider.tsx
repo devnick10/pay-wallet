@@ -1,8 +1,8 @@
-"use client";
-import { SessionProvider } from "next-auth/react";
-import StoreProvider from "./components/storeProvider";
-import { Toaster } from "react-hot-toast";
-import { ThemeProvider } from "next-themes";
+'use client';
+import { SessionProvider } from 'next-auth/react';
+import StoreProvider from './components/storeProvider';
+import { Toaster } from 'react-hot-toast';
+import { ThemeProvider } from 'next-themes';
 export const Provider = ({ children }: { children: React.ReactNode }) => {
   return (
     <StoreProvider>

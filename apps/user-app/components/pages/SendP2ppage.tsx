@@ -1,7 +1,7 @@
-import React from "react";
-import SendMoney from "@/components/SendCard";
-import { P2pTransactions } from "@/components/P2pTransactions";
-import { getP2pTransactions } from "@/actions/getP2pTransactions";
+import React from 'react';
+import SendMoney from '@/components/SendCard';
+import { P2pTransactions } from '@/components/P2pTransactions';
+import { getP2pTransactions } from '@/actions/getP2pTransactions';
 
 export default async function SendP2ppage() {
   const transactions = await getP2pTransactions();

@@ -1,5 +1,5 @@
-import TransactionsPage from "@/components/pages/TransactionsPage";
-import React, { Suspense } from "react";
+import TransactionsPage from '@/components/pages/TransactionsPage';
+import React, { Suspense } from 'react';
 
 function page() {
   return (

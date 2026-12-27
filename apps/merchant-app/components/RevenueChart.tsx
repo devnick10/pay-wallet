@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import {
   LineChart,
@@ -8,7 +8,7 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-} from "recharts";
+} from 'recharts';
 
 export function RevenueChart({
   data,
@@ -27,7 +27,7 @@ export function RevenueChart({
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="date" />
           <YAxis />
-          <Tooltip formatter={(value) => [`₹${value}`, "Amount"]} />
+          <Tooltip formatter={(value) => [`₹${value}`, 'Amount']} />
           <Line type="monotone" dataKey="amount" stroke="#8884d8" />
         </LineChart>
       </ResponsiveContainer>

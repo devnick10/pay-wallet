@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 interface MerchantInfo {
   name: string | null;
@@ -12,14 +12,14 @@ export interface InitialMerchantState {
 
 const initialState: InitialMerchantState = {
   merchantInfo: {
-    name: "",
-    email: "",
-    number: "",
+    name: '',
+    email: '',
+    number: '',
   },
 };
 
 const merchantSlice = createSlice({
-  name: "merchantInfo",
+  name: 'merchantInfo',
   initialState,
   reducers: {
     setMerchantInfo: (state, action: PayloadAction<MerchantInfo>) => {

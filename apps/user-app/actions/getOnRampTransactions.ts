@@ -1,8 +1,8 @@
-"use server";
-import { authOptions } from "@/app/lib/authOptions";
-import { OnRampTransaction } from "@/lib/types";
-import prisma from "@repo/db/client";
-import { getServerSession } from "next-auth";
+'use server';
+import { authOptions } from '@/app/lib/authOptions';
+import { OnRampTransaction } from '@/lib/types';
+import prisma from '@repo/db/client';
+import { getServerSession } from 'next-auth';
 
 export async function getOnRampTransactions(): Promise<OnRampTransaction[]> {
   const session = await getServerSession(authOptions);
@@ -18,7 +18,7 @@ export async function getOnRampTransactions(): Promise<OnRampTransaction[]> {
         token: string;
         userId: number;
         amount: number;
-        status: "Success" | "Failure" | "Processing";
+        status: 'Success' | 'Failure' | 'Processing';
         provider: string;
         startTime: Date;
       }) => ({
@@ -31,6 +31,6 @@ export async function getOnRampTransactions(): Promise<OnRampTransaction[]> {
     );
   } catch (error) {
     console.error(error);
-    throw new Error("Failed to fetch onramptarsactios");
+    throw new Error('Failed to fetch onramptarsactios');
   }
 }

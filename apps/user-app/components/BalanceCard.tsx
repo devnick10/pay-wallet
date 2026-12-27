@@ -1,14 +1,14 @@
-"use client";
+'use client';
 import {
   Card,
   CardHeader,
   CardTitle,
   CardDescription,
   CardContent,
-} from "@/components/ui/card";
-import { useBalance } from "@repo/store/userHooks";
-import { Wallet } from "lucide-react";
-import { useMemo } from "react";
+} from '@/components/ui/card';
+import { useBalance } from '@repo/store/userHooks';
+import { Wallet } from 'lucide-react';
+import { useMemo } from 'react';
 
 export const BalanceCard = () => {
   const balance = useBalance();

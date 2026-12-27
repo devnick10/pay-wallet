@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import { ThemeToggle } from "@/components/toggle-theme";
-import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, CreditCard } from "lucide-react";
-import { signIn } from "next-auth/react";
-import Link from "next/link";
-import { useState } from "react";
+import { ThemeToggle } from '@/components/toggle-theme';
+import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
+import { ArrowLeft, CreditCard } from 'lucide-react';
+import { signIn } from 'next-auth/react';
+import Link from 'next/link';
+import { useState } from 'react';
 
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);
@@ -15,16 +15,16 @@ export default function LoginPage() {
   const handleGoogleSignIn = async () => {
     try {
       setLoading(true);
-      const signInResponse = await signIn("google", {
-        callbackUrl: "/dashboard?signinSuccess=1",
+      const signInResponse = await signIn('google', {
+        callbackUrl: '/dashboard?signinSuccess=1',
       });
 
       if (signInResponse?.error) {
         toast({
-          variant: "destructive",
+          variant: 'destructive',
           description:
-            signInResponse.error === "CredentialsSignin"
-              ? "Invalid credentials"
+            signInResponse.error === 'CredentialsSignin'
+              ? 'Invalid credentials'
               : signInResponse.error,
         });
         return;
@@ -32,8 +32,8 @@ export default function LoginPage() {
     } catch (error) {
       console.error(error);
       toast({
-        variant: "destructive",
-        title: "Signin failed, please try again.",
+        variant: 'destructive',
+        title: 'Signin failed, please try again.',
       });
     } finally {
       setLoading(false);
@@ -87,7 +87,7 @@ export default function LoginPage() {
                     ></path>
                   </svg>
                 </div>
-                {loading ? "Proccessing..." : "Google"}
+                {loading ? 'Proccessing...' : 'Google'}
               </Button>
             </div>
           </div>

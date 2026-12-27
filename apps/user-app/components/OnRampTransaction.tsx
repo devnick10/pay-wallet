@@ -1,15 +1,15 @@
-"use client";
-import { getOnRampTransactions } from "@/actions/getOnRampTransactions";
+'use client';
+import { getOnRampTransactions } from '@/actions/getOnRampTransactions';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { setOnRampTxns } from "@repo/store/userReducers";
-import { useOnRampTxns, useAppDispatch } from "@repo/store/userHooks";
-import { useEffect } from "react";
+} from '@/components/ui/card';
+import { setOnRampTxns } from '@repo/store/userReducers';
+import { useOnRampTxns, useAppDispatch } from '@repo/store/userHooks';
+import { useEffect } from 'react';
 
 export const OnRampTransactions = () => {
   const dispatch = useAppDispatch();

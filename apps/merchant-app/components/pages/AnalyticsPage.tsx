@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import { getRevenueData } from "@/actions/getRevenueData";
-import { RevenueChart } from "@/components/RevenueChart";
+import { getRevenueData } from '@/actions/getRevenueData';
+import { RevenueChart } from '@/components/RevenueChart';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { toast } from "@/hooks/use-toast";
-import { useEffect, useState } from "react";
+} from '@/components/ui/card';
+import { toast } from '@/hooks/use-toast';
+import { useEffect, useState } from 'react';
 
 interface RevenueItem {
   timestamp: string;
@@ -30,9 +30,9 @@ export default function Analytics() {
           setRevenueData(data);
         }
       } catch (error) {
-        console.error("Error fetching analytics:", error);
+        console.error('Error fetching analytics:', error);
         toast({
-          description: "Something went wrong!",
+          description: 'Something went wrong!',
         });
       } finally {
         setLoading(false);

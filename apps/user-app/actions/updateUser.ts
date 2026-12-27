@@ -1,7 +1,7 @@
-"use server";
-import { authOptions } from "@/app/lib/authOptions";
-import prisma from "@repo/db/client";
-import { getServerSession } from "next-auth";
+'use server';
+import { authOptions } from '@/app/lib/authOptions';
+import prisma from '@repo/db/client';
+import { getServerSession } from 'next-auth';
 
 interface UpdateUserData {
   name?: string;
@@ -23,13 +23,13 @@ export const updateUser = async (data: UpdateUserData) => {
 
     return {
       success: true,
-      message: "User updated successfully",
+      message: 'User updated successfully',
     };
   } catch (error) {
-    console.error("User update error:", error);
+    console.error('User update error:', error);
     return {
       success: false,
-      message: "Failed to update user",
+      message: 'Failed to update user',
     };
   }
 };

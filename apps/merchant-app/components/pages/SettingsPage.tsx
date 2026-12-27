@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { getMerchantInfo } from "@/actions/getUserInfo";
-import { updateProfile } from "@/actions/updateProfile";
-import { Button } from "@/components/ui/button";
+import { getMerchantInfo } from '@/actions/getUserInfo';
+import { updateProfile } from '@/actions/updateProfile';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -10,24 +10,24 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { toast } from "@/hooks/use-toast";
-import { UpdateMerchantData } from "@/lib/types";
-import { useMerchantInfo, useAppDispatch } from "@repo/store/merchantHooks";
-import { CreditCard, Save, User, Wallet } from "lucide-react";
-import { useEffect, useState } from "react";
-import { setMerchantInfo } from "@repo/store/merchantReducers";
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { toast } from '@/hooks/use-toast';
+import { UpdateMerchantData } from '@/lib/types';
+import { useMerchantInfo, useAppDispatch } from '@repo/store/merchantHooks';
+import { CreditCard, Save, User, Wallet } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { setMerchantInfo } from '@repo/store/merchantReducers';
 
 export default function MerchantSettingsPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [personalInfo, setPersonalInfo] = useState<UpdateMerchantData>({
-    name: "",
-    email: "",
-    number: "",
+    name: '',
+    email: '',
+    number: '',
   });
 
   const dispatch = useAppDispatch();
@@ -39,13 +39,13 @@ export default function MerchantSettingsPage() {
       const { success } = await updateProfile(personalInfo);
       if (success) {
         toast({
-          description: "Profile update successfully",
+          description: 'Profile update successfully',
         });
       }
     } catch (error) {
       console.error(error);
       toast({
-        description: "Internal server error",
+        description: 'Internal server error',
       });
     } finally {
       setIsLoading(false);
@@ -57,7 +57,7 @@ export default function MerchantSettingsPage() {
     setIsLoading(false);
     setTimeout(() => {
       setIsLoading(false);
-      alert("Settings saved successfully!");
+      alert('Settings saved successfully!');
     }, 1000);
   };
   useEffect(() => {
@@ -102,7 +102,7 @@ export default function MerchantSettingsPage() {
                   <Label htmlFor="fullName">Full Name</Label>
                   <Input
                     id="fullName"
-                    placeholder={merchantInfo.name || ""}
+                    placeholder={merchantInfo.name || ''}
                     onChange={(e) =>
                       setPersonalInfo((prev) => ({
                         ...prev,
@@ -129,7 +129,7 @@ export default function MerchantSettingsPage() {
                   <Label htmlFor="phone">Phone Number</Label>
                   <Input
                     id="phone"
-                    placeholder={merchantInfo.number || "Phone Number"}
+                    placeholder={merchantInfo.number || 'Phone Number'}
                     onChange={(e) =>
                       setPersonalInfo((prev) => ({
                         ...prev,
@@ -145,7 +145,7 @@ export default function MerchantSettingsPage() {
                   disabled={isLoading}
                   className="ml-auto"
                 >
-                  {isLoading ? "Saving..." : "Save Changes"}
+                  {isLoading ? 'Saving...' : 'Save Changes'}
                 </Button>
               </CardFooter>
             </Card>
@@ -183,7 +183,7 @@ export default function MerchantSettingsPage() {
                   disabled={isLoading}
                   className="ml-auto"
                 >
-                  {isLoading ? "Saving..." : "Save Changes"}
+                  {isLoading ? 'Saving...' : 'Save Changes'}
                 </Button>
               </CardFooter>
             </Card>
@@ -243,7 +243,7 @@ export default function MerchantSettingsPage() {
                   disabled={isLoading}
                   className="ml-auto"
                 >
-                  {isLoading ? "Saving..." : "Save Changes"}
+                  {isLoading ? 'Saving...' : 'Save Changes'}
                 </Button>
               </CardFooter>
             </Card>

@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import ErrorBoundary from "@/components/ErrorBoundary";
-import ErrorType from "next/error";
+import ErrorBoundary from '@/components/ErrorBoundary';
+import ErrorType from 'next/error';
 
 export default function Error({
   err,

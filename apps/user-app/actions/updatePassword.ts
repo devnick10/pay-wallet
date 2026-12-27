@@ -1,9 +1,9 @@
-"use server";
+'use server';
 
-import { authOptions } from "@/app/lib/authOptions";
-import prisma from "@repo/db/client";
-import { getServerSession } from "next-auth";
-import bcrypt from "bcrypt";
+import { authOptions } from '@/app/lib/authOptions';
+import prisma from '@repo/db/client';
+import { getServerSession } from 'next-auth';
+import bcrypt from 'bcrypt';
 interface passowrdData {
   number?: string;
   currentPassword?: string;
@@ -24,7 +24,7 @@ export const updatePassword = async (data: passowrdData) => {
       });
       return {
         success: true,
-        message: "Password updated successfully",
+        message: 'Password updated successfully',
       };
     }
 
@@ -37,13 +37,13 @@ export const updatePassword = async (data: passowrdData) => {
 
     return {
       success: true,
-      message: "Password updated successfully",
+      message: 'Password updated successfully',
     };
   } catch (error) {
-    console.error("Password update error:", error);
+    console.error('Password update error:', error);
     return {
       success: false,
-      message: "Failed to update password",
+      message: 'Failed to update password',
     };
   }
 };

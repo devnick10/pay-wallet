@@ -1,6 +1,6 @@
-import { getTotalTransactions } from "@/actions/getTotalTransactions";
-import { TransactionsTable } from "@/components/TransactionTable";
-import { Button } from "@/components/ui/button";
+import { getTotalTransactions } from '@/actions/getTotalTransactions';
+import { TransactionsTable } from '@/components/TransactionTable';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -8,9 +8,9 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { BarChart3, Download, History, QrCode } from "lucide-react";
-import Link from "next/link";
+} from '@/components/ui/card';
+import { BarChart3, Download, History, QrCode } from 'lucide-react';
+import Link from 'next/link';
 
 export default async function MerchantDashboardPage() {
   const transactions = await getTotalTransactions();

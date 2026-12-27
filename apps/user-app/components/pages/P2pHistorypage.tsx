@@ -1,11 +1,11 @@
-import { TransactionsTable } from "@/components/TransactionsTable";
+import { TransactionsTable } from '@/components/TransactionsTable';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 
 export default async function P2PHistoryPage() {
   return (

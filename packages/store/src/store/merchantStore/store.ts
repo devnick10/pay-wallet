@@ -1,8 +1,8 @@
-import { configureStore } from "@reduxjs/toolkit";
-import balanceReducer from "./features/balanceSlice";
-import payoutsReducer from "./features/payoutsSlice";
-import transactionsSlice from "./features/transactionSlice";
-import merchantInfoReducer from "./features/merchantSlice";
+import { configureStore } from '@reduxjs/toolkit';
+import balanceReducer from './features/balanceSlice';
+import payoutsReducer from './features/payoutsSlice';
+import transactionsSlice from './features/transactionSlice';
+import merchantInfoReducer from './features/merchantSlice';
 
 export const makeStore = () =>
   configureStore({
@@ -19,5 +19,5 @@ export const makeStore = () =>
   });
 
 export type AppStore = ReturnType<typeof makeStore>;
-export type RootState = ReturnType<AppStore["getState"]>;
-export type AppDispatch = AppStore["dispatch"];
+export type RootState = ReturnType<AppStore['getState']>;
+export type AppDispatch = AppStore['dispatch'];

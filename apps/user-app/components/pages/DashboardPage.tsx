@@ -1,8 +1,8 @@
-"use client";
-import { getBalance } from "@/actions/getBalance";
-import { getP2pTransactions } from "@/actions/getP2pTransactions";
-import { TransactionsTable } from "@/components/TransactionsTable";
-import { Button } from "@/components/ui/button";
+'use client';
+import { getBalance } from '@/actions/getBalance';
+import { getP2pTransactions } from '@/actions/getP2pTransactions';
+import { TransactionsTable } from '@/components/TransactionsTable';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -10,21 +10,21 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { ArrowRight, CreditCard, History, Send, Wallet } from "lucide-react";
-import { useSession } from "next-auth/react";
-import Link from "next/link";
-import { useEffect, useMemo } from "react";
+} from '@/components/ui/card';
+import { ArrowRight, CreditCard, History, Send, Wallet } from 'lucide-react';
+import { useSession } from 'next-auth/react';
+import Link from 'next/link';
+import { useEffect, useMemo } from 'react';
 import {
   setamount,
-  setlockedamout,
+  setlockedamount,
   setP2pTransactions,
-} from "@repo/store/userReducers";
+} from '@repo/store/userReducers';
 import {
   useBalance,
   useP2pTransactions,
   useAppDispatch,
-} from "@repo/store/userHooks";
+} from '@repo/store/userHooks';
 
 export default function DashboardPage() {
   const session = useSession();
@@ -38,7 +38,7 @@ export default function DashboardPage() {
       .then(([balance, p2p]) => {
         dispatch(setP2pTransactions(p2p));
         dispatch(setamount(balance.amount));
-        dispatch(setlockedamout(balance.locked));
+        dispatch(setlockedamount(balance.locked));
       })
       .catch((err) => {
         console.error(err);

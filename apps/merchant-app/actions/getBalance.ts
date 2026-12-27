@@ -1,7 +1,7 @@
-"use server";
-import { authOptions } from "@/app/lib/authOptions";
-import prisma from "@repo/db/client";
-import { getServerSession } from "next-auth";
+'use server';
+import { authOptions } from '@/app/lib/authOptions';
+import prisma from '@repo/db/client';
+import { getServerSession } from 'next-auth';
 
 export async function getBalance() {
   const session = await getServerSession(authOptions);

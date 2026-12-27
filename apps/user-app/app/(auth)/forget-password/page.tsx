@@ -1,24 +1,15 @@
-"use client";
-import { updatePassword } from "@/actions/updatePassword";
-import { verifyNumber } from "@/actions/verifyNumber";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { ArrowLeft, CreditCard, Eye, EyeOff } from "lucide-react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import toast from "react-hot-toast";
+'use client';
+// import { updatePassword } from "@/actions/updatePassword";
+// import { verifyNumber } from "@/actions/verifyNumber";
+import { ThemeToggle } from '@/components/ThemeToggle';
+// import { Button } from "@/components/ui/button";
+// import { Input } from "@/components/ui/input";
+// import { Label } from "@/components/ui/label";
+import { ArrowLeft, CreditCard } from 'lucide-react';
+import Link from 'next/link';
+// import toast from "react-hot-toast";
 
 export default function ForgetPassword() {
-  const [showPassword, setShowPassword] = useState(false);
-  const [verified, setVerified] = useState(false);
-  const [phoneNumber, setPhoneNumber] = useState<string>("");
-  const [newPassword, setNewPassword] = useState<string>("");
-  const [password, setPassword] = useState<string>("");
-
-  const router = useRouter();
   return (
     <div className="flex min-h-screen flex-col">
       <header className="flex h-16 items-center justify-between border-b px-4 md:px-6">
@@ -39,7 +30,8 @@ export default function ForgetPassword() {
             </div>
             <h1 className="text-2xl font-bold">Forget Password</h1>
           </div>
-          {!verified && (
+          {/* Unavailable until email verification is implemented */}
+          {/* {!verified && (
             <>
               <div className="space-y-4">
                 <div className="space-y-2">
@@ -179,7 +171,10 @@ export default function ForgetPassword() {
                 </Button>
               </div>
             </>
-          )}
+          )} */}
+          <h1 className="text-2xl font-bold text-center">
+            Temporary Unavailable
+          </h1>
         </div>
       </main>
     </div>

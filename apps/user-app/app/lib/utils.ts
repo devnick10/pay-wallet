@@ -5,7 +5,7 @@ import {
   Send,
   Settings,
   Wallet,
-} from "lucide-react";
+} from 'lucide-react';
 
 type SidebarNavItem = {
   title: string;
@@ -15,33 +15,33 @@ type SidebarNavItem = {
 
 export const sidebarNavItems: SidebarNavItem[] = [
   {
-    title: "Dashboard",
-    href: "/dashboard",
+    title: 'Dashboard',
+    href: '/dashboard',
     icon: Home,
   },
   {
-    title: "Add Money",
-    href: "/add-money",
+    title: 'Add Money',
+    href: '/add-money',
     icon: Wallet,
   },
   {
-    title: "Send Money",
-    href: "/send-p2p",
+    title: 'Send Money',
+    href: '/send-p2p',
     icon: Send,
   },
   {
-    title: "P2P History",
-    href: "/p2p-history",
+    title: 'P2P History',
+    href: '/p2p-history',
     icon: History,
   },
   {
-    title: "Wallet History",
-    href: "/wallet-history",
+    title: 'Wallet History',
+    href: '/wallet-history',
     icon: CreditCard,
   },
   {
-    title: "Settings",
-    href: "/settings",
+    title: 'Settings',
+    href: '/settings',
     icon: Settings,
   },
 ];

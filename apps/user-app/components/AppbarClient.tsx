@@ -1,9 +1,9 @@
-"use client";
-import { signOut, useSession } from "next-auth/react";
-import { CreditCard } from "lucide-react";
-import { Button } from "./ui/button";
-import { ThemeToggle } from "./ThemeToggle";
-import Link from "next/link";
+'use client';
+import { signOut, useSession } from 'next-auth/react';
+import { CreditCard } from 'lucide-react';
+import { Button } from './ui/button';
+import { ThemeToggle } from './ThemeToggle';
+import Link from 'next/link';
 
 export function AppbarClient() {
   const session = useSession();

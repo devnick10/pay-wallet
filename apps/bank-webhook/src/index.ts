@@ -1,131 +1,114 @@
-import express from "express";
-import db from "@repo/db/client";
-import { onRampValidationSchema } from "@repo/common/common";
+import 'dotenv/config';
+import config from './config';
+import crypto from 'node:crypto';
+import express, { Request } from 'express';
+import db from '@repo/db/client';
+
 const app = express();
 
-app.use(express.json());
+app.use(
+  express.json({
+    verify: (req: any, _res, buf) => {
+      req.rawBody = buf;
+    },
+  }),
+);
 
-app.post("/hdfcWebhook", async (req, res) => {
-  //TODO: HDFC bank should ideally send us a secret so we know this is sent by them
-  const result = onRampValidationSchema.safeParse(req.body);
-  if (!result.success) {
-    res.status(411).json({
-      message: "Verify inputs",
+// 1. Was this sent by someone who knows the secret?
+function isFromBank(req: Request) {
+  const secret = config.WEBHOOK_SECRET;
+  const raw = (req as any).rawBody;
+  if (!secret || !raw) return false;
+
+  const expected = Buffer.from(
+    crypto.createHmac('sha256', secret).update(raw).digest('hex'),
+  );
+  const received = Buffer.from(String(req.headers['x-signature'] ?? ''));
+
+  return (
+    received.length === expected.length &&
+    crypto.timingSafeEqual(received, expected)
+  );
+}
+
+app.post('/hdfcWebhook', async (req, res) => {
+  if (!isFromBank(req)) {
+    res.status(401).json({
+      message: 'Invalid signature',
     });
     return;
   }
-  const { token, amount, user_identifier } = result.data;
 
-  const transactionStatus = await db.onRampTransaction.findUnique({
-    where: {
-      token,
-    },
-  });
-
-  if (transactionStatus?.status == "Success") {
-    res.json({
-      message: "Invalid token",
-    });
+  const token = req.body?.token;
+  if (typeof token !== 'string') {
+    res.status(400).json({ message: 'Token required' });
     return;
   }
 
   try {
-    await db.$transaction([
-      db.balance.update({
-        where: {
-          userId: Number(user_identifier),
-        },
-        data: {
-          locked: {
-            decrement: Number(amount),
-          },
-          amount: {
-            increment: Number(amount),
-          },
-        },
-      }),
-      db.onRampTransaction.update({
-        where: {
-          token,
-        },
-        data: {
-          status: "Success",
-        },
-      }),
-    ]);
+    await db.$transaction(async (tx) => {
+      // 2. Amount and user come from our database
+      const txn = await tx.onRampTransaction.findUnique({ where: { token } });
+      if (!txn) throw new Error('Unknown token');
 
-    res.json({
-      message: "Captured",
+      // 3. Only one request can move it out of Processing
+      const { count } = await tx.onRampTransaction.updateMany({
+        where: { token, status: 'Processing' },
+        data: { status: 'Success' },
+      });
+      if (count === 0) return;
+
+      await tx.balance.update({
+        where: { userId: txn.userId },
+        data: {
+          amount: { increment: txn.amount },
+          locked: { decrement: txn.amount },
+        },
+      });
     });
+    res.json({ message: 'Captured' });
   } catch (e) {
     console.error(e);
-    res.status(411).json({
-      message: "Error while processing webhook",
-    });
+    res.status(500).json({ message: 'Error while processing webhook' });
   }
 });
 
-app.post("/payout/hdfcWebhook", async (req, res) => {
-  const result = onRampValidationSchema.safeParse(req.body);
-  if (!result.success) {
-    res.status(411).json({
-      message: "Verify inputs",
-    });
+app.post('/payout/hdfcWebhook', async (req, res) => {
+  if (!isFromBank(req)) {
+    res.status(401).json({ message: 'Invalid signature' });
     return;
   }
 
-  const { token, amount, user_identifier } = result.data;
-
-  const payoutTransactionStatus = await db.payout.findUnique({
-    where: {
-      token,
-    },
-  });
-
-  if (payoutTransactionStatus?.status == "Success") {
-    res.json({
-      message: "Invalid token",
-    });
+  const token = req.body?.token;
+  if (typeof token !== 'string') {
+    res.status(400).json({ message: 'Token required' });
     return;
   }
 
   try {
-    await db.$transaction([
-      db.balance.update({
-        where: {
-          merchantId: Number(user_identifier),
-        },
-        data: {
-          locked: {
-            decrement: Number(amount),
-          },
-          amount: {
-            decrement: Number(amount),
-          },
-        },
-      }),
-      db.payout.updateMany({
-        where: {
-          token,
-        },
-        data: {
-          status: "Success",
-        },
-      }),
-    ]);
+    await db.$transaction(async (tx) => {
+      const payout = await tx.payout.findUnique({ where: { token } });
+      if (!payout?.merchantId) throw new Error('Unknown payout');
 
-    res.json({
-      message: "Captured",
+      const { count } = await tx.payout.updateMany({
+        where: { token, status: 'Processing' },
+        data: { status: 'Success' },
+      });
+      if (count === 0) return;
+
+      await tx.balance.update({
+        where: { merchantId: payout.merchantId },
+        data: {
+          amount: { decrement: payout.amount },
+          locked: { decrement: payout.amount },
+        },
+      });
     });
+    res.json({ message: 'Captured' });
   } catch (e) {
     console.error(e);
-    res.status(411).json({
-      message: "Error while processing webhook",
-    });
+    res.status(500).json({ message: 'Error while processing webhook' });
   }
 });
 
-const port = 3003;
-app.listen(port, () => {
-  console.log("Server is running at port", port);
-});
+app.listen(3003, () => console.log('Server is running at port 3003'));

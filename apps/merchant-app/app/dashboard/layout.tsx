@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import { sidebarNavItems } from "@/lib/utils";
-import DashboardNav from "@/components/DashboardNav";
-import { Button } from "@/components/ui/button";
-import { LogOut } from "lucide-react";
-import { signOut } from "next-auth/react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import type React from "react";
-import toast from "react-hot-toast";
+import { sidebarNavItems } from '@/lib/utils';
+import DashboardNav from '@/components/DashboardNav';
+import { Button } from '@/components/ui/button';
+import { LogOut } from 'lucide-react';
+import { signOut } from 'next-auth/react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import type React from 'react';
+import { toast } from '@/hooks/use-toast';
 
 export default function DashboardLayout({
   children,
@@ -31,8 +31,8 @@ export default function DashboardLayout({
                     href={item.href}
                     className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
                       pathname === item.href
-                        ? "bg-primary text-primary-foreground"
-                        : "hover:bg-muted"
+                        ? 'bg-primary text-primary-foreground'
+                        : 'hover:bg-muted'
                     }`}
                   >
                     <item.icon className="h-4 w-4" />
@@ -48,8 +48,8 @@ export default function DashboardLayout({
                   variant="destructive"
                   className="w-full"
                   onClick={() => {
-                    signOut({ callbackUrl: "/" });
-                    toast.success("Signout successfully");
+                    signOut({ callbackUrl: '/' });
+                    toast({ title: 'Signout successfully' });
                   }}
                 >
                   Logout

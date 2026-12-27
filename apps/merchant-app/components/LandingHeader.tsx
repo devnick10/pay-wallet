@@ -1,8 +1,8 @@
-import { CreditCard } from "lucide-react";
-import Link from "next/link";
-import React from "react";
-import { ThemeToggle } from "./toggle-theme";
-import { Button } from "./ui/button";
+import { CreditCard } from 'lucide-react';
+import Link from 'next/link';
+import React from 'react';
+import { ThemeToggle } from './toggle-theme';
+import { Button } from './ui/button';
 
 function LandingHeader() {
   return (

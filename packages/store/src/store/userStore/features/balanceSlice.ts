@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 const initialState = {
   amount: 0,
@@ -6,13 +6,13 @@ const initialState = {
 };
 
 const amountSlice = createSlice({
-  name: "balance",
+  name: 'balance',
   initialState,
   reducers: {
     setamount: (state, action: PayloadAction<number>) => {
       state.amount = action.payload;
     },
-    setlockedamout: (state, action: PayloadAction<number>) => {
+    setlockedamount: (state, action: PayloadAction<number>) => {
       state.locked = action.payload;
     },
     incrementamount: (state, action: PayloadAction<number>) => {
@@ -34,7 +34,7 @@ export const {
   setamount,
   incrementamount,
   decrementamount,
-  setlockedamout,
+  setlockedamount,
   incrementlockedamount,
   decrementlockedamount,
 } = amountSlice.actions;

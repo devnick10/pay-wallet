@@ -1,13 +1,13 @@
-"use client";
-import React, { useState } from "react";
-import { Button } from "./ui/button";
-import { CreditCard, LogOut, Menu, User } from "lucide-react";
-import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
-import { sidebarNavItems } from "@/app/lib/utils";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { ThemeToggle } from "./ThemeToggle";
-import { useSession } from "next-auth/react";
+'use client';
+import React, { useState } from 'react';
+import { Button } from './ui/button';
+import { CreditCard, LogOut, Menu, User } from 'lucide-react';
+import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
+import { sidebarNavItems } from '@/app/lib/utils';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { ThemeToggle } from './ThemeToggle';
+import { useSession } from 'next-auth/react';
 
 function DashboardNav() {
   const [open, setOpen] = useState(false);
@@ -37,8 +37,8 @@ function DashboardNav() {
                     onClick={() => setOpen(false)}
                     className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
                       pathname === item.href
-                        ? "bg-primary text-primary-foreground"
-                        : "hover:bg-muted"
+                        ? 'bg-primary text-primary-foreground'
+                        : 'hover:bg-muted'
                     }`}
                   >
                     <item.icon className="h-4 w-4" />
@@ -48,7 +48,7 @@ function DashboardNav() {
               </div>
             </nav>
             <div className="border-t p-4">
-              <Button className="w-full" variant={"destructive"}>
+              <Button className="w-full" variant={'destructive'}>
                 <LogOut className="h-4 w-4" />
                 Logout
               </Button>

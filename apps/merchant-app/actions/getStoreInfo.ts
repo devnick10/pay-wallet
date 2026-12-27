@@ -1,9 +1,9 @@
-"use server";
+'use server';
 
-import { authOptions } from "@/app/lib/authOptions";
-import { StoreCategory } from "@/lib/types";
-import prisma from "@repo/db/client";
-import { getServerSession } from "next-auth";
+import { authOptions } from '@/app/lib/authOptions';
+import { StoreCategory } from '@/lib/types';
+import prisma from '@repo/db/client';
+import { getServerSession } from 'next-auth';
 
 export const getStoreInfo = async () => {
   const session = await getServerSession(authOptions);
@@ -21,7 +21,7 @@ export const getStoreInfo = async () => {
     });
 
     if (!store) {
-      throw new Error("Internal server error");
+      throw new Error('Internal server error');
     }
 
     return {

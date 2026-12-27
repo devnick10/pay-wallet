@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { updatePassword } from "@/actions/updatePassword";
-import { Button } from "@/components/ui/button";
+import { updatePassword } from '@/actions/updatePassword';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -9,18 +9,18 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { ChangeEvent, useState } from "react";
-import toast from "react-hot-toast";
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { ChangeEvent, useState } from 'react';
+import toast from 'react-hot-toast';
 
 export default function UpdatePasswordCard() {
   const [isLoading, setIsLoading] = useState(false);
   const [passwordData, setPasswordData] = useState({
-    currentPassword: "",
-    newPassword: "",
-    confirmPassowrd: "",
+    currentPassword: '',
+    newPassword: '',
+    confirmPassowrd: '',
   });
 
   const handlePasswordUpdate = async () => {
@@ -31,19 +31,19 @@ export default function UpdatePasswordCard() {
       !passwordData.newPassword ||
       passwordData.newPassword !== passwordData.confirmPassowrd
     ) {
-      return toast.error("Please verify credentials");
+      return toast.error('Please verify credentials');
     }
     try {
       const { message, success } = await updatePassword(passwordData);
       if (success) toast.success(message);
       setPasswordData({
-        currentPassword: "",
-        newPassword: "",
-        confirmPassowrd: "",
+        currentPassword: '',
+        newPassword: '',
+        confirmPassowrd: '',
       });
     } catch (error) {
       console.error(error);
-      toast.error("User detailed failed to update.");
+      toast.error('User detailed failed to update.');
     } finally {
       setIsLoading(false);
     }
@@ -103,7 +103,7 @@ export default function UpdatePasswordCard() {
       </CardContent>
       <CardFooter>
         <Button onClick={handlePasswordUpdate} className="ml-auto">
-          {isLoading ? "Updating" : "Update Password"}
+          {isLoading ? 'Updating' : 'Update Password'}
         </Button>
       </CardFooter>
     </Card>

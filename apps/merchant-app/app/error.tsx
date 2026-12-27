@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { useEffect } from "react";
-import { AlertCircle, Home } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { useEffect } from 'react';
+import { AlertCircle, Home } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export default function GlobalError({
   error,
@@ -32,7 +32,7 @@ export default function GlobalError({
             </p>
             {error.digest && (
               <p className="text-sm text-gray-500">
-                Error digest:{" "}
+                Error digest:{' '}
                 <code className="rounded bg-gray-100 px-1 py-0.5">
                   {error.digest}
                 </code>

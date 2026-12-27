@@ -1,19 +1,19 @@
-"use client";
+'use client';
 
-import { getTotalTransactions } from "@/actions/getTotalTransactions";
-import { TransactionsTable } from "@/components/TransactionTable";
+import { getTotalTransactions } from '@/actions/getTotalTransactions';
+import { TransactionsTable } from '@/components/TransactionTable';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { toast } from "@/hooks/use-toast";
-import { useAppDispatch, useTransactions } from "@repo/store/merchantHooks";
-import { setTransactions } from "@repo/store/merchantReducers";
-import { QrCode } from "lucide-react";
-import { useEffect, useMemo } from "react";
+} from '@/components/ui/card';
+import { toast } from '@/hooks/use-toast';
+import { useAppDispatch, useTransactions } from '@repo/store/merchantHooks';
+import { setTransactions } from '@repo/store/merchantReducers';
+import { QrCode } from 'lucide-react';
+import { useEffect, useMemo } from 'react';
 
 export default function TransactionsPage() {
   const transactions = useTransactions();
@@ -26,7 +26,7 @@ export default function TransactionsPage() {
       })
       .catch((err) => {
         toast({
-          description: "Something went wrong!",
+          description: 'Something went wrong!',
         });
         console.error(err);
         setTransactions([]);
@@ -83,7 +83,7 @@ export default function TransactionsPage() {
           </CardHeader>
           <CardContent>
             <p className="text-3xl font-bold">
-              ₹{totalAmount.toLocaleString("en-IN")}
+              ₹{totalAmount.toLocaleString('en-IN')}
             </p>
           </CardContent>
         </Card>
