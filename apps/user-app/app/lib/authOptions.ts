@@ -69,15 +69,15 @@ export const authOptions = {
         }
 
         try {
-          const user = await prisma.$transaction(async () => {
-            const user = await prisma.user.create({
+          const user = await prisma.$transaction(async (txn) => {
+            const user = await txn.user.create({
               data: {
                 name: data.name,
                 number: data.phone,
                 password: hashedpassword,
               },
             });
-            await prisma.balance.create({
+            await txn.balance.create({
               data: {
                 amount: 0,
                 locked: 0,

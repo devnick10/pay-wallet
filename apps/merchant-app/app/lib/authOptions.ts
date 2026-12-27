@@ -40,15 +40,15 @@ export const authOptions: NextAuthOptions = {
           });
 
           if (!existingUser) {
-            const merchant = await prisma.$transaction(async () => {
-              const newMerchant = await prisma.merchant.create({
+            const merchant = await prisma.$transaction(async (txn) => {
+              const newMerchant = await txn.merchant.create({
                 data: {
                   email: user.email as string,
                   auth_type: 'Google',
                   name: user.name || '',
                 },
               });
-              await prisma.balance.create({
+              await txn.balance.create({
                 data: {
                   amount: 0,
                   locked: 0,
