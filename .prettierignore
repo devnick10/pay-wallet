@@ -5,3 +5,4 @@ dist
 coverage
 yarn.lock
 *.prisma
+next-env.d.ts

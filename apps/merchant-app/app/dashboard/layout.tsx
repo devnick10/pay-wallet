@@ -8,7 +8,7 @@ import { signOut } from 'next-auth/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type React from 'react';
-import toast from 'react-hot-toast';
+import { toast } from '@/hooks/use-toast';
 
 export default function DashboardLayout({
   children,
@@ -49,7 +49,7 @@ export default function DashboardLayout({
                   className="w-full"
                   onClick={() => {
                     signOut({ callbackUrl: '/' });
-                    toast.success('Signout successfully');
+                    toast({ title: 'Signout successfully' });
                   }}
                 >
                   Logout

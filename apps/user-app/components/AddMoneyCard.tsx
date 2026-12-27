@@ -119,13 +119,7 @@ export const AddMoney = () => {
         <div className="space-y-2">
           <Label htmlFor="bank">Select Bank</Label>
           <Select
-            onValueChange={(value) => {
-              const bank = SUPPORTED_BANKS.find((x) => x.name === value);
-              if (bank) {
-                setRedirectUrl(bank.redirectUrl);
-                setProvider(bank.name);
-              }
-            }}
+            onValueChange={(value) => setProvider(value)}
             value={provider}
           >
             <SelectTrigger id="bank">
