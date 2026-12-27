@@ -47,7 +47,7 @@ export async function createOnRampTransaction(
       }),
     ]);
 
-    await simulateBank(token, userId, paise).catch(console.error);
+    void simulateBank(token, userId, paise).catch(console.error);
 
     // read again, because the webhook may have changed these rows
     const [txn, balance] = await Promise.all([
