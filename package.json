@@ -9,7 +9,12 @@
     "format": "prettier --write \"**/*.{ts,tsx,md,js,mjs,cjs,json,css,scss,yaml,yml}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,md,js,mjs,cjs,json,css,scss,yaml,yml}\"",
     "check-types": "turbo run check-types",
-    "prepare": "husky"
+    "prepare": "husky",
+    "db:generate": "turbo run db:generate",
+    "db:migrate": "turbo run db:migrate",
+    "db:reset": "turbo run db:reset",
+    "db:deploy": "turbo run db:deploy",
+    "db:seed": "turbo run db:seed"
   },
   "devDependencies": {
     "husky": "^9.1.7",
